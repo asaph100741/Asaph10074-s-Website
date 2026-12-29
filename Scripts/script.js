@@ -2827,7 +2827,7 @@ function initThemeOptions() {
                   "frutiger-blue":
                     '<img src="icons/Blackcomb_7000_orb.webp" alt="" class="toast-icon" width="16" height="16" decoding="async">Frutiger Aero Blue',
                   "frutiger-green":
-                    '<img src="icons/Blackcomb_regular.webp" alt="" class="toast-icon" width="16" height="16" decoding="async">Frutiger Aero Green',
+                    '<img src="icons/Blackcomb_regular-48.webp" alt="" class="toast-icon" width="16" height="16" decoding="async">Frutiger Aero Green',
                   skeuo:
                     '<img src="icons/aero-skeuo.svg" alt="" class="toast-icon" width="16" height="16" decoding="async">Aero Skeuomorphism',
                   "skeuo-blue": "Skeuomorphism Blue",
@@ -2898,12 +2898,12 @@ function loadThemeCSS(e) {
     ),
     ensureThemeLink(
       "theme-skeuo-css",
-      "Styles/theme-skeuo.css?v=2cda31b9",
+      "Styles/theme-skeuo.css?v=f630c6ed",
       e === "skeuo",
     ),
     ensureThemeLink(
       "theme-frutiger-css",
-      "Styles/theme-frutiger.css?v=8b1f4f7d",
+      "Styles/theme-frutiger.css?v=c7a3f2e9",
       e === "frutiger",
     ));
 }
@@ -3074,7 +3074,7 @@ document.addEventListener("DOMContentLoaded", function () {
       showToast(
         (i === "expressive"
           ? '<img src="icons/person_40dp_000000_FILL0_wght400_GRAD0_opsz40.svg" alt="" class="toast-icon toast-icon-welcome-m3" width="16" height="16" decoding="async">'
-          : '<img src="icons/imageres_1029.ico" alt="" class="toast-icon" width="16" height="16" decoding="async">') +
+          : '<img src="icons/imageres_1029.webp" alt="" class="toast-icon" width="16" height="16" decoding="async">') +
           t("toastWelcome"),
         "info",
         3e3,
@@ -3102,3 +3102,4 @@ document.addEventListener("DOMContentLoaded", function () {
       { passive: !0 },
     );
 });
+

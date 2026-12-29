@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Asaph10074's tech portfolio showcasing Android modding, web development, and music projects.">
     <meta name="color-scheme" content="dark light">
-    <title data-i18n="title">Asaph10074' Website</title>
+    <title>Asaph10074's Website</title>
     <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
     <link rel="icon" type="image/png" href="icons/favicon-32.png">
@@ -17,20 +17,33 @@
     <link rel="preload" href="Images/My%20profile%20picture%20(Dark).webp" as="image">
     <link rel="preload" href="Images/My%20profile%20picture%20(Light).webp" as="image">
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="Styles/7.scoped.css?v=cda0532c" media="print" onload="var t;try{t=localStorage.getItem('theme-style-v2')}catch(e){}this.media=(t==='expressive')?'none':'all'" id="w7css-theme">
-    <link rel="stylesheet" href="style.css?v=a1de04dd">
-    <link rel="stylesheet" href="Styles/nav-menu.css?v=a84ad011">
-    <link rel="stylesheet" href="Styles/modal-shell.css?v=10acc515">
-    <link rel="stylesheet" href="Styles/aero-skeuo-fix.css?v=8c33f940">
-    <link rel="stylesheet" href="Styles/music-player.css?v=949c72e7">
-    <link rel="stylesheet" href="Styles/close-buttons-center.css?v=cfaa5da0">
-    <link rel="stylesheet" href="Styles/social-aero.css?v=96df6fd6">
-    <link rel="stylesheet" href="Styles/scrollbar-desktop.css?v=351d0e04">
+    <link rel="stylesheet" href="Styles/7.scoped.css?v=bce701c1" media="print" onload="var t;try{t=localStorage.getItem('theme-style-v2')}catch(e){}this.media=(t==='expressive')?'none':'all'" id="w7css-theme">
+    <link rel="stylesheet" href="style.css?v=b25b65ef">
+    <link rel="stylesheet" href="Styles/nav-menu.css?v=6a0199dd">
+    <link rel="stylesheet" href="Styles/modal-shell.css?v=5e0c5fad">
+    <link rel="stylesheet" href="Styles/aero-skeuo-fix.css?v=912fa2ef">
+    <link rel="stylesheet" href="Styles/music-player.css?v=ab17057b">
+    <link rel="stylesheet" href="Styles/close-buttons-center.css?v=586ca55d">
+    <link rel="stylesheet" href="Styles/social-aero.css?v=3a5cd157">
+    <link rel="stylesheet" href="Styles/scrollbar-desktop.css?v=87894066">
 
+    <script src="script.js?v=7e1e3bb8" defer></script>
+    <script src="Scripts/builds-list-popup.js?v=0952055f" defer></script>
+    <script src="Scripts/changelog-popup.js?v=e6c9b7c4" defer></script>
+    <script src="Scripts/music-player-swipe.js?v=8a8e7118" defer></script>
+    <script src="Scripts/music-player-seek.js?v=f59c3318" defer></script>
+    <script src="cards-config.js" defer></script>
+    <script src="Scripts/card-overrides.js?v=2" defer></script>
+    <script src="Scripts/cards.js?v=4" defer></script>
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&family=Google+Sans:wght@400;500;700&display=swap"></noscript>
+    
+</head>
+<body>
     <script>
-        /* Load only the active theme stylesheet (expressive/skeuo/frutiger) on demand.
-           Browsers still download <link media="none"> stylesheets, so these
-           must be injected lazily instead of being declared up front. */
+        /* Apply the saved theme before the first card paints, and fetch only the
+           active theme sheet. This runs at the top of <body> because document.body
+           does not exist yet inside <head> (the old placement threw and left
+           returning theme users with a flash of the default theme). */
         (function () {
             var savedStyle = 'aero';
             var savedColor = 'blue';
@@ -39,9 +52,9 @@
             document.body.setAttribute('data-theme-style', savedStyle);
             document.body.setAttribute('data-theme-color', savedColor);
             var map = {
-                'expressive': 'Styles/theme-expressive.css?v=1e087b67',
-                'skeuo': 'Styles/theme-skeuo.css?v=2cda31b9',
-                'frutiger': 'Styles/theme-frutiger.css?v=8b1f4f7d'
+                'expressive': 'Styles/theme-expressive.css?v=7bee4a41',
+                'skeuo': 'Styles/theme-skeuo.css?v=e2071e7b',
+                'frutiger': 'Styles/theme-frutiger.css?v=11f1e678'
             };
             var href = map[savedStyle];
             if (href) {
@@ -53,45 +66,27 @@
             }
         })();
     </script>
-    <script src="script.js?v=9a26d31c" defer></script>
-    <script src="Scripts/builds-list-popup.js?v=8384cc96" defer></script>
-    <script src="Scripts/music-player-swipe.js?v=f3de0911" defer></script>
-    <script src="Scripts/music-player-seek.js?v=38781efd" defer></script>
-    <script src="cards-config.js" defer></script>
-    <script src="Scripts/cards.js?v=1" defer></script>
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&family=Google+Sans:wght@400;500;700&display=swap"></noscript>
-    <style id="lang-switch-pressed">
-        body[data-theme-style=skeuo].light-mode .lang-switch-floating:active:not(:disabled),
-        body[data-theme-style=skeuo].light-mode .lang-switch-floating:hover:active:not(:disabled),
-        body[data-theme-style=skeuo].light-mode .lang-switch-floating.active:active:not(:disabled),
-        body[data-theme-style=skeuo].light-mode .lang-switch-floating.active:not(:hover){background:linear-gradient(180deg,#c7cdd4 0,#b3bac2 55%,#99a0a8)!important;border-color:#8b9198!important;border-top-color:#8b9198!important;color:#22303d!important;box-shadow:inset 0 2px 6px #00000052!important}
-        body[data-theme-style=skeuo]:not(.light-mode) .lang-switch-floating:active:not(:disabled),
-        body[data-theme-style=skeuo]:not(.light-mode) .lang-switch-floating:hover:active:not(:disabled),
-        body[data-theme-style=skeuo]:not(.light-mode) .lang-switch-floating.active:active:not(:disabled),
-        body[data-theme-style=skeuo]:not(.light-mode) .lang-switch-floating.active:not(:hover){background:linear-gradient(180deg,#3f454d 0,#2b3036 55%,#1c2025)!important;border-color:#040506!important;border-top-color:#040506!important;color:#eef1f3!important;box-shadow:inset 0 2px 6px #000000b3!important}
-    </style>
-</head>
-<body>
-    <!-- Floating Language Button - Bottom Right -->
-    <button id="lang-switch" class="lang-switch-floating" title="More Languages"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18"><defs><linearGradient id="fff5dcaa-48fe-4990-9204-1670ea2377cd" x1="11.841" y1="2.17" x2="11.841" y2="13.446" gradientUnits="userSpaceOnUse"><stop offset="0.001" stop-color="#ffb34d" /><stop offset="1" stop-color="#faa21d" /></linearGradient><linearGradient id="a8e30e54-ca13-4995-915b-e4de999d703b" x1="-2018.213" y1="1017.927" x2="-2018.213" y2="1009.817" gradientTransform="translate(-2013.007 1025.516) rotate(180)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#50e6ff" /><stop offset="1" stop-color="#32bedd" /></linearGradient></defs><g id="adde4e84-76b1-415f-905a-fab09c0b1f16"><g><path d="M.362,3.138A.362.362,0,0,1,0,2.777H0V.361A.362.362,0,0,1,.362,0H2.628a.361.361,0,0,1,0,.722H.724V2.775a.363.363,0,0,1-.361.363ZM18,2.777V.361A.362.362,0,0,0,17.638,0H15.372a.361.361,0,1,0,0,.722h1.9V2.775a.362.362,0,0,0,.724,0ZM2.99,17.639a.361.361,0,0,0-.362-.361H.724V15.225a.362.362,0,0,0-.724,0V17.64A.362.362,0,0,0,.362,18H2.628A.362.362,0,0,0,2.99,17.639Zm15.01,0V15.225a.362.362,0,0,0-.724,0v2.053h-1.9a.361.361,0,1,0,0,.722h2.266A.362.362,0,0,0,18,17.64Z" fill="#faa21d" /><g><g><path d="M16.684,2.666V13.129a.318.318,0,0,1-.3.329H10.628a.281.281,0,0,1-.281-.281V8.266A.945.945,0,0,0,9.415,7.4H7.279A.281.281,0,0,1,7,7.12V2.666a.316.316,0,0,1,.3-.33h9.08A.316.316,0,0,1,16.684,2.666Z" fill="url(#fff5dcaa-48fe-4990-9204-1670ea2377cd)" /><path d="M15.118,6.405h-1.79a.327.327,0,0,1-.285-.356.328.328,0,0,1,.285-.357h1.79a.328.328,0,0,1,.286.357A.327.327,0,0,1,15.118,6.405Z" fill="#f78d1e" /></g><g><path d="M9.414,7.823H1A.53.53,0,0,0,.489,8.3v5.687A.524.524,0,0,0,1,14.463H3.784a.08.08,0,0,1,.081.079V15.5a.191.191,0,0,0,.208.164a.181.181,0,0,0,.086-.035l.278-.181.77-.51.7-.466a.11.11,0,0,1,.052-.017H9.414a.509.509,0,0,0,.511-.468V8.3A.523.523,0,0,0,9.414,7.823Z" fill="url(#a8e30e54-ca13-4995-915b-e4de999d703b)" ... (line truncated to 2000 chars)
-</svg>
-    </button>
-
 <!-- Floating Navigation - Hamburger Menu with Nav Panel (left bottom) -->
     <nav class="bottom-nav" aria-label="Page navigation">
         <div class="win7">
-            <button id="hamburger-btn" class="hamburger-btn" type="button" title="Navigation menu" aria-label="Toggle navigation menu">
-                <span class="hamburger-line"></span>
-                <span class="hamburger-line"></span>
-                <span class="hamburger-line"></span>
-            </button>
+            <div class="bottom-nav-stack">
+                <button id="changelog-btn" class="hamburger-btn changelog-btn" type="button" title="Changelog" aria-label="Open changelog" aria-haspopup="dialog" aria-controls="changelog-modal">
+                    <img class="changelog-ico changelog-ico-appwiz" src="icons/appwiz_1507.ico" alt="" width="20" height="20" decoding="async" draggable="false">
+                    <img class="changelog-ico changelog-ico-m3" src="icons/history_40dp_000000_FILL0_wght400_GRAD0_opsz40.svg" alt="" width="20" height="20" decoding="async" draggable="false">
+                </button>
+                <button id="hamburger-btn" class="hamburger-btn" type="button" title="Navigation menu" aria-label="Toggle navigation menu">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+            </div>
 
             <ul role="menu" class="nav-panel" id="nav-panel">
                 <li role="menuitem" class="nav-panel-btn-item">
-                    <button class="nav-panel-btn" data-action="scroll-top" type="button" title="Scroll to top" data-i18n="scrollTop"><span class="scroll-ico-wrap"><img class="scroll-ico scroll-ico-netshell" src="icons/netshell_2300.ico" alt="" width="16" height="16" decoding="async"><img class="scroll-ico scroll-ico-skeuo" src="icons/skeuo-scroll-top.svg" alt="" width="16" height="16" decoding="async"><img class="scroll-ico scroll-ico-m3" src="icons/arrow_upward_40dp_000000_FILL0_wght400_GRAD0_opsz40.svg" alt="" width="16" height="16" decoding="async"></span>Scroll to top</button>
+                    <button class="nav-panel-btn" data-action="scroll-top" type="button" title="Scroll to top"><span class="scroll-ico-wrap"><img class="scroll-ico scroll-ico-netshell" src="icons/netshell_2300.ico" alt="" width="16" height="16" decoding="async"><img class="scroll-ico scroll-ico-skeuo" src="icons/skeuo-scroll-top.svg" alt="" width="16" height="16" decoding="async"><img class="scroll-ico scroll-ico-m3" src="icons/arrow_upward_40dp_000000_FILL0_wght400_GRAD0_opsz40.svg" alt="" width="16" height="16" decoding="async"></span>Scroll to top</button>
                 </li>
                 <li role="menuitem" class="nav-panel-btn-item">
-                    <button class="nav-panel-btn" data-action="scroll-bottom" type="button" title="Scroll to bottom" data-i18n="scrollBottom"><span class="scroll-ico-wrap"><img class="scroll-ico scroll-ico-netshell" src="icons/netshell_2301.ico" alt="" width="16" height="16" decoding="async"><img class="scroll-ico scroll-ico-skeuo" src="icons/skeuo-scroll-bottom.svg" alt="" width="16" height="16" decoding="async"><img class="scroll-ico scroll-ico-m3" src="icons/arrow_downward_40dp_000000_FILL0_wght400_GRAD0_opsz40.svg" alt="" width="16" height="16" decoding="async"></span>Scroll to bottom</button>
+                    <button class="nav-panel-btn" data-action="scroll-bottom" type="button" title="Scroll to bottom"><span class="scroll-ico-wrap"><img class="scroll-ico scroll-ico-netshell" src="icons/netshell_2301.ico" alt="" width="16" height="16" decoding="async"><img class="scroll-ico scroll-ico-skeuo" src="icons/skeuo-scroll-bottom.svg" alt="" width="16" height="16" decoding="async"><img class="scroll-ico scroll-ico-m3" src="icons/arrow_downward_40dp_000000_FILL0_wght400_GRAD0_opsz40.svg" alt="" width="16" height="16" decoding="async"></span>Scroll to bottom</button>
                 </li>
                 <li role="menuitem" class="has-divider"></li>
 
@@ -103,7 +98,7 @@
                     <div class="dropdown-trigger-wrap"><button class="theme-opt">Aero</button></div>
                     <ul role="menu" class="dropdown-list">
                         <li role="menuitem"><button type="button" data-value="aero"><img src="icons/not_found_by_epikboy96_df41by5-pre.webp" alt="" class="theme-opt-icon" width="24" height="24" decoding="async">Aero</button></li>
-                        <li role="menuitem"><button type="button" data-value="frutiger-green"><img src="icons/Blackcomb_regular.webp" alt="" class="theme-opt-icon" width="24" height="24" decoding="async">Frutiger Aero Green </button></li>
+                        <li role="menuitem"><button type="button" data-value="frutiger-green"><img src="icons/Blackcomb_regular-48.webp" alt="" class="theme-opt-icon" width="24" height="24" decoding="async">Frutiger Aero Green </button></li>
                         <li role="menuitem"><button type="button" data-value="frutiger-blue"><img src="icons/Blackcomb_7000_orb.webp" alt="" class="theme-opt-icon" width="24" height="24" decoding="async">Frutiger Aero Blue</button></li>
                         <li role="menuitem"><button type="button" data-value="skeuo"><img src="icons/aero-skeuo.svg" alt="" class="theme-opt-icon" width="24" height="24" decoding="async">Aero Skeuomorphism</button></li>
                         <li role="menuitem"><button type="button" data-value="expressive"><img src="icons/m3.svg" alt="" class="theme-opt-icon" width="24" height="24" decoding="async">M3</button></li>
@@ -121,49 +116,13 @@
     <!-- Toast Notification Container -->
     <div id="toast-container" class="toast-container"></div>
 
-    <!-- Language Selection Popup -->
-    <div class="win7">
-        <ul role="menu" class="lang-popup" id="lang-popup">
-            <li role="menuitem" class="lang-popup-header-item" style="pointer-events: none;">
-                <span class="lang-popup-title">Select Language</span>
-                <button id="lang-popup-close" class="lang-popup-close" aria-label="Close" style="pointer-events: auto;">&times;</button>
-            </li>
-            <li role="menuitem" class="has-divider"></li>
-            <li role="menuitem" class="lang-option-wrapper"><button class="lang-option" data-lang="en"><span class="flag-icon">🇬🇧</span> English</button></li>
-            <li role="menuitem" class="lang-option-wrapper"><button class="lang-option" data-lang="zh-TW"><span class="flag-icon">🇹🇼</span> 繁體中文</button></li>
-            <li role="menuitem" class="lang-option-wrapper"><button class="lang-option" data-lang="zh-CN"><span class="flag-icon">🇨🇳</span> 简体中文</button></li>
-            <li role="menuitem" class="lang-option-wrapper"><button class="lang-option" data-lang="ja"><span class="flag-icon">🇯🇵</span> 日本語</button></li>
-            <li role="menuitem" class="lang-option-wrapper"><button class="lang-option" data-lang="ko"><span class="flag-icon">🇰🇷</span> 한국어</button></li>
-            <li role="menuitem" class="lang-option-wrapper"><button class="lang-option" data-lang="ar"><span class="flag-icon">🇸🇦</span> العربية</button></li>
-            <li role="menuitem" class="lang-option-wrapper"><button class="lang-option" data-lang="he"><span class="flag-icon">🇮🇱</span> עברית</button></li>
-            <li role="menuitem" class="lang-option-wrapper"><button class="lang-option" data-lang="hi"><span class="flag-icon">🇮🇳</span> हिन्दी</button></li>
-            <li role="menuitem" class="lang-option-wrapper"><button class="lang-option" data-lang="gu"><span class="flag-icon">🇬🇺</span> ગુજરાતી</button></li>
-            <li role="menuitem" class="lang-option-wrapper"><button class="lang-option" data-lang="ne"><span class="flag-icon">🇳🇵</span> नेपाली</button></li>
-            <li role="menuitem" class="lang-option-wrapper"><button class="lang-option" data-lang="th"><span class="flag-icon">🇹🇭</span> ไทย</button></li>
-            <li role="menuitem" class="lang-option-wrapper"><button class="lang-option" data-lang="vi"><span class="flag-icon">🇻🇳</span> Tiếng Việt</button></li>
-            <li role="menuitem" class="lang-option-wrapper"><button class="lang-option" data-lang="ru"><span class="flag-icon">🇷🇺</span> Русский</button></li>
-            <li role="menuitem" class="lang-option-wrapper"><button class="lang-option" data-lang="de"><span class="flag-icon">🇩🇪</span> Deutsch</button></li>
-            <li role="menuitem" class="lang-option-wrapper"><button class="lang-option" data-lang="fr"><span class="flag-icon">🇫🇷</span> Français</button></li>
-            <li role="menuitem" class="lang-option-wrapper"><button class="lang-option" data-lang="it"><span class="flag-icon">🇮🇹</span> Italiano</button></li>
-            <li role="menuitem" class="lang-option-wrapper"><button class="lang-option" data-lang="pt"><span class="flag-icon">🇵🇹</span> Português</button></li>
-            <li role="menuitem" class="lang-option-wrapper"><button class="lang-option" data-lang="es"><span class="flag-icon">🇪🇸</span> Español</button></li>
-            <li role="menuitem" class="lang-option-wrapper"><button class="lang-option" data-lang="nl"><span class="flag-icon">🇳🇱</span> Nederlands</button></li>
-            <li role="menuitem" class="lang-option-wrapper"><button class="lang-option" data-lang="cs"><span class="flag-icon">🇨🇿</span> Čeština</button></li>
-            <li role="menuitem" class="lang-option-wrapper"><button class="lang-option" data-lang="el"><span class="flag-icon">🇬🇷</span> Ελληνικά</button></li>
-            <li role="menuitem" class="lang-option-wrapper"><button class="lang-option" data-lang="hu"><span class="flag-icon">🇭🇺</span> Magyar</button></li>
-            <li role="menuitem" class="lang-option-wrapper"><button class="lang-option" data-lang="id"><span class="flag-icon">🇮🇩</span> Indonesia</button></li>
-            <li role="menuitem" class="lang-option-wrapper"><button class="lang-option" data-lang="pl"><span class="flag-icon">🇵🇱</span> Polski</button></li>
-            <li role="menuitem" class="lang-option-wrapper"><button class="lang-option" data-lang="sr"><span class="flag-icon">🇷🇸</span> Српски</button></li>
-        </ul>
-    </div>
-
     <main class="container">
     <header class="site-header">
         <div class="header-logo-text">
 <img src="Images/My profile picture (Dark).webp" alt="Asaph10074" class="site-avatar" id="header-avatar" width="512" height="512" fetchpriority="high" decoding="async">
             <div class="header-text">
-                <h1 data-i18n="siteTitle">Asaph10074's Website</h1>
-                <span class="header-motto" data-i18n="siteMotto">Tech, Modding & Music</span>
+                <h1>Asaph10074's Website</h1>
+                <span class="header-motto">Tech, Modding & Music</span>
             </div>
         </div>
     </header>
@@ -171,13 +130,13 @@
         <div class="win7">
         <section class="card locked-card about-card window" id="about-card">
             <div class="window-body has-space">
-                <h2 class="section-title" data-i18n="aboutMe">About me</h2>
+                <h2 class="section-title">About me</h2>
             <div class="about-profile">
 <img src="Images/My profile picture (Dark).webp" alt="Asaph10074" class="about-avatar" id="about-avatar" width="512" height="512" decoding="async">
             </div>
-            <p class="about-bio" data-i18n="aboutText">I'm Asaph10074. In 2026 ,  I'm focusing on Technologys and computers.</p>
+            <p class="about-bio">I'm Asaph10074. In 2026, I'm focusing on Technology and computers.</p>
             <div class="about-tags">
-                <span class="about-tag"><img class="history-icon history-icon-aero" src="icons/accessibilitycpl_326.ico" alt="" width="14" height="14" decoding="async"><img class="history-icon history-icon-m3" src="icons/screen_search_desktop_40dp_000000_FILL0_wght400_GRAD0_opsz40.svg" alt="" width="14" height="14" decoding="async">Software History Finder</span>
+                <span class="about-tag"><img class="history-icon history-icon-aero" src="icons/accessibilitycpl_326.webp" alt="" width="14" height="14" decoding="async"><img class="history-icon history-icon-m3" src="icons/screen_search_desktop_40dp_000000_FILL0_wght400_GRAD0_opsz40.svg" alt="" width="14" height="14" decoding="async">Software History Finder</span>
                 <span class="about-tag"><img src="icons/android_40dp_1ECC4A_FILL0_wght400_GRAD0_opsz40.svg" alt="" width="19" height="11">Android Modder</span>
                 <span class="about-tag"><img src="icons/html5.svg" alt="" width="14" height="14">Web Developer</span>
                 <span class="about-tag"><img src="icons/lmms.svg" alt="" width="14" height="14">LMMS Music Creator</span>
@@ -191,22 +150,22 @@
             <div class="win7">
             <section class="card wide-card window" id="skills-card">
                 <div class="window-body has-space">
-                <h2 class="section-title" data-i18n="mySkills"><img class="skills-icon skills-icon-aero" src="icons/21454-check7-32.png" alt="Skills" width="24" height="24" style="vertical-align: middle; margin-right: 4px;"><img class="skills-icon skills-icon-m3" src="icons/check_40dp_73FF00_FILL0_wght400_GRAD0_opsz40.svg" alt="Skills" width="24" height="24" style="vertical-align: middle; margin-right: 4px;"> My skills</h2>
+                <h2 class="section-title"><img class="skills-icon skills-icon-aero" src="icons/21454-check7-32.png" alt="Skills" width="24" height="24" style="vertical-align: middle; margin-right: 4px;"><img class="skills-icon skills-icon-m3" src="icons/check_40dp_73FF00_FILL0_wght400_GRAD0_opsz40.svg" alt="Skills" width="24" height="24" style="vertical-align: middle; margin-right: 4px;"> My skills</h2>
                 <div class="skills-list">
                     <div class="skill-item">
                         <div class="skill-header">
-                            <span data-i18n="skillAndroid" class="skill-title-text"><img src="icons/android_40dp_1ECC4A_FILL0_wght400_GRAD0_opsz40.svg" alt="Android" width="16" height="16" style="vertical-align: middle; margin-right: 4px;" /> Android System Modding</span>
+                            <span class="skill-title-text"><img src="icons/android_40dp_1ECC4A_FILL0_wght400_GRAD0_opsz40.svg" alt="Android" width="16" height="16" style="vertical-align: middle; margin-right: 4px;" /> Android System Modding</span>
                             <span class="skill-level chroma-text sparkle-rgb" style="--chroma-1: #00b894; --chroma-2: #00a381;">75%</span>
                         </div>
                         <div class="win7">
-                            <div role="progressbar" class="animate" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75">
+                            <div role="progressbar" class="animate" aria-valuemin="0" aria-valuemax="100" ariavaluenow="75">
                               <div style="width: 75%; --chroma-1: #00b894; --chroma-2: #00a381;"></div>
                             </div>
                         </div>
                     </div>
                     <div class="skill-item">
                         <div class="skill-header">
-                            <span data-i18n="skillKotlin"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 128 128" preserveAspectRatio="xMidYMid" style="vertical-align: middle; margin-right: 4px; transform: translateY(-1px);"><path fill="#0078d4" d="M67.328 67.331h60.669V128H67.328zm-67.325 0h60.669V128H.003zM67.328 0h60.669v60.669H67.328zM.003 0h60.669v60.669H.003z"/></svg> Multibooting Opreating system</span>
+                            <span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 128 128" preserveAspectRatio="xMidYMid" style="vertical-align: middle; margin-right: 4px; transform: translateY(-1px);"><path fill="#0078d4" d="M67.328 67.331h60.669V128H67.328zm-67.325 0h60.669V128H.003zM67.328 0h60.669v60.669H67.328zM.003 0h60.669v60.669H.003z"/></svg> Multibooting Opreating system</span>
                             <span class="skill-level chroma-text sparkle-rgb" style="--chroma-1: #0984e3; --chroma-2: #0652DD;">90%</span>
                         </div>
                         <div class="win7">
@@ -217,7 +176,7 @@
                     </div>
                     <div class="skill-item">
                         <div class="skill-header">
-                            <span data-i18n="skillUI" class="skill-title-text"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" width="16" height="16" viewBox="0 0 128 128" style="vertical-align: middle; margin-right: 4px;"><defs><linearGradient id="e"><stop offset=".452" stop-color="#40b1c3"/><stop offset=".773" stop-color="#1c8090"/></linearGradient><linearGradient id="d"><stop offset="0" stop-color="#097b8f"/><stop offset="1" stop-color="#043a43"/></linearGradient><linearGradient id="c"><stop offset=".19" stop-color="#002c33"/><stop offset=".293" stop-color="#008ca3"/></linearGradient><linearGradient id="b"><stop offset=".474" stop-color="#b8f8fd"/><stop offset=".499" stop-color="#75eff8"/><stop offset="1" stop-color="#88f5fe"/></linearGradient><linearGradient id="a"><stop offset=".216" stop-color="#00d3e6"/><stop offset=".271" stop-color="#00adc9"/><stop offset="1" stop-color="#008da7"/></linearGradient><linearGradient xlink:href="#a" id="f" x1="33.814" x2="67.027" y1="13.609" y2="108.667" gradientTransform="matrix(1.07984 0 0 1.07984 -5.312 -6.148)" gradientUnits="userSpaceOnUse"/><linearGradient xlink:href="#b" id="g" x1=".794" x2="42.147" y1="68.252" y2="85.315" gradientTransform="matrix(1.07984 0 0 1.07984 -5.312 -6.148)" gradientUnits="userSpaceOnUse"/><linearGradient xlink:href="#c" id="h" x1="10.84" x2="44.09" y1="81.469" y2="96.979" gradientTransform="matrix(1.07984 0 0 1.07984 -5.312 -6.148)" gradientUnits="userSpaceOnUse"/><linearGradient xlink:href="#d" id="i" x1="29.154" x2="30.122" y1="40.757" y2="37.963" gradientTransform="matrix(1.07984 0 0 1.07984 -5.312 -6.148)" gradientUnits="userSpaceOnUse"/><linearGradient xlink:href="#d" id="j" x1="29.154" x2="30.122" y1="40.757" y2="37.963" gradientTransform="matrix(1.07984 0 0 1.07984 -5.312 10.561)" gradientUnits="userSpaceOnUse"/><linearGradient xlink:href="#d" id="k" x1="29.154" x2="30.122" y1="40.757" y2="37.963" gradientTransform="matrix(1.07984 0 0 1.07984 -5.312 27.27)" gradientUnits="userSpaceOnUse"/><linearGradient xlink:href="#d" id="l" x1="29.154" x2="30.122" y1="40.757" y2="37.963" gradientTransform="matrix(1.07984 0 0 1.07984 -5.312 43.978)" gradientUnits="userSpaceOnUse"/><linearGradient xlink:href="#a" id="q" x1="33.814" x2="67.027" y1="13.609" y2="108.667" gradientTransform="matrix(.65576 0 0 .65576 63.156 51.356)" gradientUnits="userSpaceOnUse"/><linearGradient xlink:href="#b" id="r" x1=".794" x2="42.147" y1="68.252" y2="85.315" gradientTransform="matrix(.65576 0 0 .65576 63.156 51.356)" gradientUnits="userSpaceOnUse"/><linearGradient xlink:href="#c" id="s" x1="10.84" x2="44.09" y1="81.469" y2="96.979" gradientTransform="matrix(.65576 0 0 .65576 63.156 51.356)" gradientUnits="userSpaceOnUse"/><linearGradient xlink:href="#d" id="t" x1="29.154" x2="30.122" y1="40.757" y2="37.963" gradientTransform="matrix(.65576 0 0 .65576 63.156 51.356)" gradientUnits="userSpaceOnUse"/><linearGradient xlink:href="#d" id="u" x1="29.154" x2="30.122" y1="40.757" y2="37.963" gradientTransform="matrix(.65576 0 0 .65576 63.156 61.503)" gradientUnits="userSpaceOnUse"/><linearGradient xlink:href="#d" id="v" x1="29.154" x2="30.122" y1="40.757" y2="37.963" gradientTransform="matrix(.65576 0 0 .65576 63.156 71.65)" gradientUnits="userSpaceOnUse"/><linearGradient xlink:href="#d" id="w" x1="29.154" x2="30.122" y1="40.757" y2="37.963" gradientTransform="matrix(.65576 0 0 .65576 63.156 81.796)" gradientUnits="userSpaceOnUse"/><radialGradient xlink:href="#e" id="m" cx="39.282" cy="104.343" r="1.248" gradientTransform="matrix(1.0753 .09301 -.02842 1.2276 -2.273 -22.256)" gradientUnits="userSpaceOnUse"/><radialGradient xlink:href="#e" id="n" cx="39.282" cy="104.343" r="1.248" gradientTransform="matrix(1.0753 .09301 -.02842 1.2276 -28.272 -58.993)" gradientUnits="userSpaceOnUse"/><radialGradient xlink:href="#e" id="o" cx="39.282" cy="104.343" r="1.248" gradientTransform="matrix(1.0753 .09301 -.02842 1.2276 -28.272 -92.362)" gradientUnits="userSpaceOnUse"/><radialGradient xlink:href="#e" id="p" cx="39.282" cy="104.343" r="1.248" gradientTransform="matrix(1.0753 .09301 -.02842 1.2276 -28.272 -75.678)" gradientUnits="userSpaceOnUse"/><radialGradient xlink:href="#e" id="x" cx="39.282" cy="104.343" r="1.248" gradientTransform="matrix(.653 .05648 -.01726 .7455 65.002 41.573)" gradientUnits="userSpaceOnUse"/><radialGradient xlink:href="#e" id="y" cx="39.282" cy="104.343" r="1.248" gradientTransform="matrix(.653 .05648 -.01726 .7455 49.213 19.264)" gradientUnits="userSpaceOnUse"/><radialGradient xlink:href="#e" id="z" cx="39.282" cy="104.343" r="1.248" gradientTransform="matrix(.653 .05648 -.01726 .7455 49.213 -1)" gradientUnits="userSpaceOnUse"/><radialGradient xlink:href="#e" id="A" cx="39.282" cy="104.343" r="1.248" gradientTransform="matrix(.653 .05648 -.01726 .7455 49.213 9.132)" gradientUnits="userSpaceOnUse"/></defs><path fill="url(#f)" d="M55.084.688 4.95 17.476c-.98.328-2.08 1.491-2.08 2.525v.58l37.61 12.63v86.823c1.153.111 2.225-.127 4.045-.736l50.132-16.789c.98-.328 2.08-1.49 2.08-2.524V15.622c0-3.454-1.044-3.759-4.029-4.747L61.232.445c-2.216-.734-3.944-.495-6.148.243z"/><path fill="url(#g)" d="M2.884 104.975c0 3.3 3.29 3.898 5.69 4.692 10.216 3.383 20.412 6.83 30.654 10.13a5.743 5.743 0 0 0 2.168.25c2.848-1.236 1.906-4.47 1.925-6.871.212-26.854-.242-53.71-.012-80.564.028-3.3-3.29-3.898-5.69-4.692L6.964 17.788c-1.271-.42-1.823-.504-2.805.11-.74.463-1.288 1.347-1.288 2.104z"/><path fill="url(#h)" d="M5.497 18.606c-.287.03-.568.125-.858.306-.574.359-.823 1.11-.823 1.84l-.008 83.443c0 3.3 3.288 3.898 5.688 4.692 10.058 3.33 20.108 6.688 30.179 9.978 1.823.596 2.623-.675 2.623-2.339L8.916 105.327c-1.77-.594-2.522-1.119-2.522-3.315V81.826l6.628-2.221-6.628-2.22v-12.27l6.628-2.218-6.628-2.22v-12.27l6.628-2.218-6.628-2.221V31.7l6.626-2.221-6.626-2.219v-8.571a2.634 2.634 0 0 0-.897-.083zm.897 29.802 35.904 12.03v-.002zm0 16.708 35.904 12.03v-.002zm33.947 6.932 1.957.658v-.002z"/><path fill="url(#i)" d="M13.067 29.464 6.394 31.7l35.904 12.028v-4.44z"/><path fill="url(#j)" d="m13.067 46.173-6.673 2.236 35.904 12.028v-4.44z"/><path fill="url(#k)" d="m13.067 62.881-6.673 2.236 35.904 12.028v-4.44z"/><path fill="url(#l)" d="m13.067 79.59-6.673 2.235 35.904 12.028v-4.44z"/><path fill="#d5f7fa" d="M13.123 56.346a2.486 1.936 83.668 0 1-1.943 2.34 2.486 1.936 83.668 0 1-1.943-2.614 2.486 1.936 83.668 0 1 1.943-2.34 2.486 1.936 83.668 0 1 1.943 2.614zm0-16.684a2.486 1.936 83.668 0 1-1.943 2.34 2.486 1.936 83.668 0 1-1.943-2.615 2.486 1.936 83.668 0 1 1.943-2.339 2.486 1.936 83.668 0 1 1.943 2.614zm0 33.369a2.486 1.936 83.668 0 1-1.943 2.339 2.486 1.936 83.668 0 1-1.943-2.614 2.486 1.936 83.668 0 1 1.943-2.339 2.486 1.936 83.668 0 1 1.943 2.614zm26 36.737a2.486 1.936 83.668 0 1-1.944 2.339 2.486 1.936 83.668 0 1-1.943-2.614 2.486 1.936 83.668 0 1 1.943-2.339 2.486 1.936 83.668 0 1 1.943 2.614z"/><path fill="#1c8090" d="M39.687 65.462a.73.568 83.668 0 1-.571.687.73.568 83.668 0 1-.57-.768.73.568 83.668 0 1 .57-.686.73.568 83.668 0 1 .57.767zm0 3.24a.73.568 83.668 0 1-.571.687.73.568 83.668 0 1-.57-.768.73.568 83.668 0 1 .57-.687.73.568 83.668 0 1 .57.768zm0-6.48a.73.568 83.668 0 1-.571.688.73.568 83.668 0 1-.57-.768.73.568 83.668 0 1 .57-.687.73.568 83.668 0 1 .57.768zm0 19.958a.73.568 83.668 0 1-.571.687.73.568 83.668 0 1-.57-.768.73.568 83.668 0 1 .57-.687.73.568 83.668 0 1 .57.768zm0 3.24a.73.568 83.668 0 1-.571.686.73.568 83.668 0 1-.57-.767.73.568 83.668 0 1 .57-.687.73.568 83.668 0 1 .57.767zm0-6.48a.73.568 83.668 0 1-.571.687.73.568 83.668 0 1-.57-.767.73.568 83.668 0 1 .57-.687.73.568 83.668 0 1 .57.767zm0-30.195a.73.568 83.668 0 1-.571.687.73.568 83.668 0 1-.57-.768.73.568 83.668 0 1 .57-.687.73.568 83.668 0 1 .57.768zm0 3.24a.73.568 83.668 0 1-.571.686.73.568 83.668 0 1-.57-.768.73.568 83.668 0 1 .57-.687.73.568 83.668 0 1 .57.768zm0-6.48a.73.568 83.668 0 1-.571.687.73.568 83.668 0 1-.57-.768.73.568 83.668 0 1 .57-.687.73.568 83.668 0 1 .57.768z"/><path fill="url(#m)" d="M38.524 109.726a1.72 1.34 83.668 0 1-1.345 1.618 1.72 1.34 83.668 0 1-1.344-1.809 1.72 1.34 83.668 0 1 1.344-1.618 1.72 1.34 83.668 0 1 1.345 1.808z"/><path fill="url(#n)" d="M12.524 72.989a1.72 1.34 83.668 0 1-1.344 1.618 1.72 1.34 83.668 0 1-1.345-1.808 1.72 1.34 83.668 0 1 1.345-1.619 1.72 1.34 83.668 0 1 1.344 1.809z"/><path fill="url(#o)" d="M12.524 39.62a1.72 1.34 83.668 0 1-1.344 1.618 1.72 1.34 83.668 0 1-1.345-1.808 1.72 1.34 83.668 0 1 1.345-1.619 1.72 1.34 83.668 0 1 1.344 1.809z"/><path fill="url(#p)" d="M12.524 56.304a1.72 1.34 83.668 0 1-1.344 1.618 1.72 1.34 83.668 0 1-1.345-1.808 1.72 1.34 83.668 0 1 1.345-1.618 1.72 1.34 83.668 0 1 1.344 1.808z"/><path fill="url(#q)" d="M99.833 55.507 69.39 65.702c-.595.199-1.263.905-1.263 1.533v.352l22.839 7.67v52.726c.7.067 1.351-.077 2.456-.447l30.445-10.195c.595-.2 1.263-.906 1.263-1.534V64.576c0-2.098-.634-2.283-2.447-2.883l-19.115-6.334c-1.346-.445-2.395-.3-3.734.148z"/><path fill="url(#r)" d="M68.133 118.838c0 2.004 1.998 2.367 3.456 2.85 6.204 2.053 12.395 4.147 18.615 6.151.422.136.873.183 1.317.151 1.73-.75 1.158-2.714 1.17-4.172.127-16.307-.148-32.617-.008-48.924.017-2.004-1.998-2.368-3.456-2.85l-18.616-6.153c-.772-.255-1.107-.306-1.703.067-.45.281-.782.818-.782 1.278z"/><path fill="url(#s)" d="M69.72 66.388a1.197 1.197 0 0 0-.52.186c-.35.218-.5.674-.5 1.117l-.005 50.673c0 2.004 1.996 2.367 3.454 2.85 6.108 2.022 12.211 4.061 18.327 6.06 1.107.36 1.593-.411 1.593-1.421l-20.272-6.801c-1.075-.36-1.532-.68-1.532-2.014V104.78l4.025-1.349-4.025-1.348v-7.45l4.025-1.348-4.025-1.349v-7.45l4.025-1.348-4.025-1.348v-7.45l4.024-1.35-4.024-1.347v-5.205a1.6 1.6 0 0 0-.545-.05zm.545 18.098 21.804 7.305zm0 10.146 21.804 7.306v-.001zm20.615 4.21 1.189.4v-.002z"/><path fill="url(#t)" d="m74.317 72.982-4.052 1.357 21.804 7.305v-2.696z"/><path fill="url(#u)" d="m74.317 83.129-4.052 1.357 21.804 7.305v-2.696z"/><path fill="url(#v)" d="m74.317 93.275-4.052 1.358 21.804 7.304v-2.696z"/><path fill="url(#w)" d="m74.317 103.422-4.052 1.357 21.804 7.305v-2.696z"/><path fill="#d5f7fa" d="M74.351 89.307a1.51 1.175 83.668 0 1-1.18 1.42 1.51 1.175 83.668 0 1-1.18-1.587 1.51 1.175 83.668 0 1 1.18-1.42 1.51 1.175 83.668 0 1 1.18 1.587zm0-10.132a1.51 1.175 83.668 0 1-1.18 1.42 1.51 1.175 83.668 0 1-1.18-1.587 1.51 1.175 83.668 0 1 1.18-1.42 1.51 1.175 83.668 0 1 1.18 1.587zm0 20.264a1.51 1.175 83.668 0 1-1.18 1.42 1.51 1.175 83.668 0 1-1.18-1.587 1.51 1.175 83.668 0 1 1.18-1.42 1.51 1.175 83.668 0 1 1.18 1.587zm15.79 22.31a1.51 1.175 83.668 0 1-1.18 1.42 1.51 1.175 83.668 0 1-1.181-1.587 1.51 1.175 83.668 0 1 1.18-1.42 1.51 1.175 83.668 0 1 1.18 1.586z"/><path fill="#1c8090" d="M90.483 94.843a.443.345 83.668 0 1-.347.417.443.345 83.668 0 1-.346-.466.443.345 83.668 0 1 .346-.418.443.345 83.668 0 1 .347.467zm0 1.967a.443.345 83.668 0 1-.347.417.443.345 83.668 0 1-.346-.466.443.345 83.668 0 1 .346-.417.443.345 83.668 0 1 .347.466zm0-3.935a.443.345 83.668 0 1-.347.417.443.345 83.668 0 1-.346-.466.443.345 83.668 0 1 .346-.417.443.345 83.668 0 1 .347.466zm0 12.12a.443.345 83.668 0 1-.347.417.443.345 83.668 0 1-.346-.466.443.345 83.668 0 1 .346-.417.443.345 83.668 0 1 .347.466zm0 1.967a.443.345 83.668 0 1-.347.417.443.345 83.668 0 1-.346-.466.443.345 83.668 0 1 .346-.417.443.345 83.668 0 1 .347.466zm0-3.934a.443.345 83.668 0 1-.347.417.443.345 83.668 0 1-.346-.466.443.345 83.668 0 1 .346-.418.443.345 83.668 0 1 .347.467zm0-18.338a.443.345 83.668 0 1-.347.418.443.345 83.668 0 1-.346-.467.443.345 83.668 0 1 .346-.417.443.345 83.668 0 1 .347.466zm0 1.968a.443.345 83.668 0 1-.347.417.443.345 83.668 0 1-.346-.466.443.345 83.668 0 1 .346-.417.443.345 83.668 0 1 .347.466zm0-3.935a.443.345 83.668 0 1-.347.417.443.345 83.668 0 1-.346-.466.443.345 83.668 0 1 .346-.417.443.345 83.668 0 1 .347.466z"/><path fill="url(#x)" d="M89.777 121.723a1.045.813 83.668 0 1-.817.982 1.045.813 83.668 0 1-.816-1.098 1.045.813 83.668 0 1 .816-.982 1.045.813 83.668 0 1 .817 1.098z"/><path fill="url(#y)" d="M73.988 99.413a1.045.813 83.668 0 1-.817.983 1.045.813 83.668 0 1-.816-1.098 1.045.813 83.668 0 1 .816-.983 1.045.813 83.668 0 1 .817 1.098z"/><path fill="url(#z)" d="M73.988 79.15a1.045.813 83.668 0 1-.817.982 1.045.813 83.668 0 1-.816-1.098 1.045.813 83.668 0 1 .816-.983 1.045.813 83.668 0 1 .817 1.098z"/><path fill="url(#A)" d="M73.988 89.281a1.045.813 83.668 0 1-.817.983 1.045.813 83.668 0 1-.816-1.098 1.045.813 83.668 0 1 .816-.983 1.045.813 83.668 0 1 .817 1.098z"/></svg> Playing Virtual Machines</span>
+                            <span class="skill-title-text"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" width="16" height="16" viewBox="0 0 128 128" style="vertical-align: middle; margin-right: 4px;"><defs><linearGradient id="e"><stop offset=".452" stop-color="#40b1c3"/><stop offset=".773" stop-color="#1c8090"/></linearGradient><linearGradient id="d"><stop offset="0" stop-color="#097b8f"/><stop offset="1" stop-color="#043a43"/></linearGradient><linearGradient id="c"><stop offset=".19" stop-color="#002c33"/><stop offset=".293" stop-color="#008ca3"/></linearGradient><linearGradient id="b"><stop offset=".474" stop-color="#b8f8fd"/><stop offset=".499" stop-color="#75eff8"/><stop offset="1" stop-color="#88f5fe"/></linearGradient><linearGradient id="a"><stop offset=".216" stop-color="#00d3e6"/><stop offset=".271" stop-color="#00adc9"/><stop offset="1" stop-color="#008da7"/></linearGradient><linearGradient xlink:href="#a" id="f" x1="33.814" x2="67.027" y1="13.609" y2="108.667" gradientTransform="matrix(1.07984 0 0 1.07984 -5.312 -6.148)" gradientUnits="userSpaceOnUse"/><linearGradient xlink:href="#b" id="g" x1=".794" x2="42.147" y1="68.252" y2="85.315" gradientTransform="matrix(1.07984 0 0 1.07984 -5.312 -6.148)" gradientUnits="userSpaceOnUse"/><linearGradient xlink:href="#c" id="h" x1="10.84" x2="44.09" y1="81.469" y2="96.979" gradientTransform="matrix(1.07984 0 0 1.07984 -5.312 -6.148)" gradientUnits="userSpaceOnUse"/><linearGradient xlink:href="#d" id="i" x1="29.154" x2="30.122" y1="40.757" y2="37.963" gradientTransform="matrix(1.07984 0 0 1.07984 -5.312 -6.148)" gradientUnits="userSpaceOnUse"/><linearGradient xlink:href="#d" id="j" x1="29.154" x2="30.122" y1="40.757" y2="37.963" gradientTransform="matrix(1.07984 0 0 1.07984 -5.312 10.561)" gradientUnits="userSpaceOnUse"/><linearGradient xlink:href="#d" id="k" x1="29.154" x2="30.122" y1="40.757" y2="37.963" gradientTransform="matrix(1.07984 0 0 1.07984 -5.312 27.27)" gradientUnits="userSpaceOnUse"/><linearGradient xlink:href="#d" id="l" x1="29.154" x2="30.122" y1="40.757" y2="37.963" gradientTransform="matrix(1.07984 0 0 1.07984 -5.312 43.978)" gradientUnits="userSpaceOnUse"/><linearGradient xlink:href="#a" id="q" x1="33.814" x2="67.027" y1="13.609" y2="108.667" gradientTransform="matrix(.65576 0 0 .65576 63.156 51.356)" gradientUnits="userSpaceOnUse"/><linearGradient xlink:href="#b" id="r" x1=".794" x2="42.147" y1="68.252" y2="85.315" gradientTransform="matrix(.65576 0 0 .65576 63.156 51.356)" gradientUnits="userSpaceOnUse"/><linearGradient xlink:href="#c" id="s" x1="10.84" x2="44.09" y1="81.469" y2="96.979" gradientTransform="matrix(.65576 0 0 .65576 63.156 51.356)" gradientUnits="userSpaceOnUse"/><linearGradient xlink:href="#d" id="t" x1="29.154" x2="30.122" y1="40.757" y2="37.963" gradientTransform="matrix(.65576 0 0 .65576 63.156 51.356)" gradientUnits="userSpaceOnUse"/><linearGradient xlink:href="#d" id="u" x1="29.154" x2="30.122" y1="40.757" y2="37.963" gradientTransform="matrix(.65576 0 0 .65576 63.156 61.503)" gradientUnits="userSpaceOnUse"/><linearGradient xlink:href="#d" id="v" x1="29.154" x2="30.122" y1="40.757" y2="37.963" gradientTransform="matrix(.65576 0 0 .65576 63.156 71.65)" gradientUnits="userSpaceOnUse"/><linearGradient xlink:href="#d" id="w" x1="29.154" x2="30.122" y1="40.757" y2="37.963" gradientTransform="matrix(.65576 0 0 .65576 63.156 81.796)" gradientUnits="userSpaceOnUse"/><radialGradient xlink:href="#e" id="m" cx="39.282" cy="104.343" r="1.248" gradientTransform="matrix(1.0753 .09301 -.02842 1.2276 -2.273 -22.256)" gradientUnits="userSpaceOnUse"/><radialGradient xlink:href="#e" id="n" cx="39.282" cy="104.343" r="1.248" gradientTransform="matrix(1.0753 .09301 -.02842 1.2276 -28.272 -58.993)" gradientUnits="userSpaceOnUse"/><radialGradient xlink:href="#e" id="o" cx="39.282" cy="104.343" r="1.248" gradientTransform="matrix(1.0753 .09301 -.02842 1.2276 -28.272 -92.362)" gradientUnits="userSpaceOnUse"/><radialGradient xlink:href="#e" id="p" cx="39.282" cy="104.343" r="1.248" gradientTransform="matrix(1.0753 .09301 -.02842 1.2276 -28.272 -75.678)" gradientUnits="userSpaceOnUse"/><radialGradient xlink:href="#e" id="x" cx="39.282" cy="104.343" r="1.248" gradientTransform="matrix(.653 .05648 -.01726 .7455 65.002 41.573)" gradientUnits="userSpaceOnUse"/><radialGradient xlink:href="#e" id="y" cx="39.282" cy="104.343" r="1.248" gradientTransform="matrix(.653 .05648 -.01726 .7455 49.213 19.264)" gradientUnits="userSpaceOnUse"/><radialGradient xlink:href="#e" id="z" cx="39.282" cy="104.343" r="1.248" gradientTransform="matrix(.653 .05648 -.01726 .7455 49.213 -1)" gradientUnits="userSpaceOnUse"/><radialGradient xlink:href="#e" id="A" cx="39.282" cy="104.343" r="1.248" gradientTransform="matrix(.653 .05648 -.01726 .7455 49.213 9.132)" gradientUnits="userSpaceOnUse"/></defs><path fill="url(#f)" d="M55.084.688 4.95 17.476c-.98.328-2.08 1.491-2.08 2.525v.58l37.61 12.63v86.823c1.153.111 2.225-.127 4.045-.736l50.132-16.789c.98-.328 2.08-1.49 2.08-2.524V15.622c0-3.454-1.044-3.759-4.029-4.747L61.232.445c-2.216-.734-3.944-.495-6.148.243z"/><path fill="url(#g)" d="M2.884 104.975c0 3.3 3.29 3.898 5.69 4.692 10.216 3.383 20.412 6.83 30.654 10.13a5.743 5.743 0 0 0 2.168.25c2.848-1.236 1.906-4.47 1.925-6.871.212-26.854-.242-53.71-.012-80.564.028-3.3-3.29-3.898-5.69-4.692L6.964 17.788c-1.271-.42-1.823-.504-2.805.11-.74.463-1.288 1.347-1.288 2.104z"/><path fill="url(#h)" d="M5.497 18.606c-.287.03-.568.125-.858.306-.574.359-.823 1.11-.823 1.84l-.008 83.443c0 3.3 3.288 3.898 5.688 4.692 10.058 3.33 20.108 6.688 30.179 9.978 1.823.596 2.623-.675 2.623-2.339L8.916 105.327c-1.77-.594-2.522-1.119-2.522-3.315V81.826l6.628-2.221-6.628-2.22v-12.27l6.628-2.218-6.628-2.22v-12.27l6.628-2.218-6.628-2.221V31.7l6.626-2.221-6.626-2.219v-8.571a2.634 2.634 0 0 0-.897-.083zm.897 29.802 35.904 12.03v-.002zm0 16.708 35.904 12.03v-.002zm33.947 6.932 1.957.658v-.002z"/><path fill="url(#i)" d="M13.067 29.464 6.394 31.7l35.904 12.028v-4.44z"/><path fill="url(#j)" d="m13.067 46.173-6.673 2.236 35.904 12.028v-4.44z"/><path fill="url(#k)" d="m13.067 62.881-6.673 2.236 35.904 12.028v-4.44z"/><path fill="url(#l)" d="m13.067 79.59-6.673 2.235 35.904 12.028v-4.44z"/><path fill="#d5f7fa" d="M13.123 56.346a2.486 1.936 83.668 0 1-1.943 2.34 2.486 1.936 83.668 0 1-1.943-2.614 2.486 1.936 83.668 0 1 1.943-2.34 2.486 1.936 83.668 0 1 1.943 2.614zm0-16.684a2.486 1.936 83.668 0 1-1.943 2.34 2.486 1.936 83.668 0 1-1.943-2.615 2.486 1.936 83.668 0 1 1.943-2.339 2.486 1.936 83.668 0 1 1.943 2.614zm0 33.369a2.486 1.936 83.668 0 1-1.943 2.339 2.486 1.936 83.668 0 1-1.943-2.614 2.486 1.936 83.668 0 1 1.943-2.339 2.486 1.936 83.668 0 1 1.943 2.614zm26 36.737a2.486 1.936 83.668 0 1-1.944 2.339 2.486 1.936 83.668 0 1-1.943-2.614 2.486 1.936 83.668 0 1 1.943-2.339 2.486 1.936 83.668 0 1 1.943 2.614z"/><path fill="#1c8090" d="M39.687 65.462a.73.568 83.668 0 1-.571.687.73.568 83.668 0 1-.57-.768.73.568 83.668 0 1 .57-.686.73.568 83.668 0 1 .57.767zm0 3.24a.73.568 83.668 0 1-.571.687.73.568 83.668 0 1-.57-.768.73.568 83.668 0 1 .57-.687.73.568 83.668 0 1 .57.768zm0-6.48a.73.568 83.668 0 1-.571.688.73.568 83.668 0 1-.57-.768.73.568 83.668 0 1 .57-.687.73.568 83.668 0 1 .57.768zm0 19.958a.73.568 83.668 0 1-.571.687.73.568 83.668 0 1-.57-.768.73.568 83.668 0 1 .57-.687.73.568 83.668 0 1 .57.768zm0 3.24a.73.568 83.668 0 1-.571.686.73.568 83.668 0 1-.57-.767.73.568 83.668 0 1 .57-.687.73.568 83.668 0 1 .57.767zm0-6.48a.73.568 83.668 0 1-.571.687.73.568 83.668 0 1-.57-.767.73.568 83.668 0 1 .57-.687.73.568 83.668 0 1 .57.767zm0-30.195a.73.568 83.668 0 1-.571.687.73.568 83.668 0 1-.57-.768.73.568 83.668 0 1 .57-.687.73.568 83.668 0 1 .57.768zm0 3.24a.73.568 83.668 0 1-.571.686.73.568 83.668 0 1-.57-.768.73.568 83.668 0 1 .57-.687.73.568 83.668 0 1 .57.768zm0-6.48a.73.568 83.668 0 1-.571.687.73.568 83.668 0 1-.57-.768.73.568 83.668 0 1 .57-.687.73.568 83.668 0 1 .57.768z"/><path fill="url(#m)" d="M38.524 109.726a1.72 1.34 83.668 0 1-1.345 1.618 1.72 1.34 83.668 0 1-1.344-1.809 1.72 1.34 83.668 0 1 1.344-1.618 1.72 1.34 83.668 0 1 1.345 1.808z"/><path fill="url(#n)" d="M12.524 72.989a1.72 1.34 83.668 0 1-1.344 1.618 1.72 1.34 83.668 0 1-1.345-1.808 1.72 1.34 83.668 0 1 1.345-1.619 1.72 1.34 83.668 0 1 1.344 1.809z"/><path fill="url(#o)" d="M12.524 39.62a1.72 1.34 83.668 0 1-1.344 1.618 1.72 1.34 83.668 0 1-1.345-1.808 1.72 1.34 83.668 0 1 1.345-1.619 1.72 1.34 83.668 0 1 1.344 1.809z"/><path fill="url(#p)" d="M12.524 56.304a1.72 1.34 83.668 0 1-1.344 1.618 1.72 1.34 83.668 0 1-1.345-1.808 1.72 1.34 83.668 0 1 1.345-1.618 1.72 1.34 83.668 0 1 1.344 1.808z"/><path fill="url(#q)" d="M99.833 55.507 69.39 65.702c-.595.199-1.263.905-1.263 1.533v.352l22.839 7.67v52.726c.7.067 1.351-.077 2.456-.447l30.445-10.195c.595-.2 1.263-.906 1.263-1.534V64.576c0-2.098-.634-2.283-2.447-2.883l-19.115-6.334c-1.346-.445-2.395-.3-3.734.148z"/><path fill="url(#r)" d="M68.133 118.838c0 2.004 1.998 2.367 3.456 2.85 6.204 2.053 12.395 4.147 18.615 6.151.422.136.873.183 1.317.151 1.73-.75 1.158-2.714 1.17-4.172.127-16.307-.148-32.617-.008-48.924.017-2.004-1.998-2.368-3.456-2.85l-18.616-6.153c-.772-.255-1.107-.306-1.703.067-.45.281-.782.818-.782 1.278z"/><path fill="url(#s)" d="M69.72 66.388a1.197 1.197 0 0 0-.52.186c-.35.218-.5.674-.5 1.117l-.005 50.673c0 2.004 1.996 2.367 3.454 2.85 6.108 2.022 12.211 4.061 18.327 6.06 1.107.36 1.593-.411 1.593-1.421l-20.272-6.801c-1.075-.36-1.532-.68-1.532-2.014V104.78l4.025-1.349-4.025-1.348v-7.45l4.025-1.348-4.025-1.349v-7.45l4.025-1.348-4.025-1.348v-7.45l4.024-1.35-4.024-1.347v-5.205a1.6 1.6 0 0 0-.545-.05zm.545 18.098 21.804 7.305zm0 10.146 21.804 7.306v-.001zm20.615 4.21 1.189.4v-.002z"/><path fill="url(#t)" d="m74.317 72.982-4.052 1.357 21.804 7.305v-2.696z"/><path fill="url(#u)" d="m74.317 83.129-4.052 1.357 21.804 7.305v-2.696z"/><path fill="url(#v)" d="m74.317 93.275-4.052 1.358 21.804 7.304v-2.696z"/><path fill="url(#w)" d="m74.317 103.422-4.052 1.357 21.804 7.305v-2.696z"/><path fill="#d5f7fa" d="M74.351 89.307a1.51 1.175 83.668 0 1-1.18 1.42 1.51 1.175 83.668 0 1-1.18-1.587 1.51 1.175 83.668 0 1 1.18-1.42 1.51 1.175 83.668 0 1 1.18 1.587zm0-10.132a1.51 1.175 83.668 0 1-1.18 1.42 1.51 1.175 83.668 0 1-1.18-1.587 1.51 1.175 83.668 0 1 1.18-1.42 1.51 1.175 83.668 0 1 1.18 1.587zm0 20.264a1.51 1.175 83.668 0 1-1.18 1.42 1.51 1.175 83.668 0 1-1.18-1.587 1.51 1.175 83.668 0 1 1.18-1.42 1.51 1.175 83.668 0 1 1.18 1.587zm15.79 22.31a1.51 1.175 83.668 0 1-1.18 1.42 1.51 1.175 83.668 0 1-1.181-1.587 1.51 1.175 83.668 0 1 1.18-1.42 1.51 1.175 83.668 0 1 1.18 1.586z"/><path fill="#1c8090" d="M90.483 94.843a.443.345 83.668 0 1-.347.417.443.345 83.668 0 1-.346-.466.443.345 83.668 0 1 .346-.418.443.345 83.668 0 1 .347.467zm0 1.967a.443.345 83.668 0 1-.347.417.443.345 83.668 0 1-.346-.466.443.345 83.668 0 1 .346-.417.443.345 83.668 0 1 .347.466zm0-3.935a.443.345 83.668 0 1-.347.417.443.345 83.668 0 1-.346-.466.443.345 83.668 0 1 .346-.417.443.345 83.668 0 1 .347.466zm0 12.12a.443.345 83.668 0 1-.347.417.443.345 83.668 0 1-.346-.466.443.345 83.668 0 1 .346-.417.443.345 83.668 0 1 .347.466zm0 1.967a.443.345 83.668 0 1-.347.417.443.345 83.668 0 1-.346-.466.443.345 83.668 0 1 .346-.417.443.345 83.668 0 1 .347.466zm0-3.934a.443.345 83.668 0 1-.347.417.443.345 83.668 0 1-.346-.466.443.345 83.668 0 1 .346-.418.443.345 83.668 0 1 .347.467zm0-18.338a.443.345 83.668 0 1-.347.418.443.345 83.668 0 1-.346-.467.443.345 83.668 0 1 .346-.417.443.345 83.668 0 1 .347.466zm0 1.968a.443.345 83.668 0 1-.347.417.443.345 83.668 0 1-.346-.466.443.345 83.668 0 1 .346-.417.443.345 83.668 0 1 .347.466zm0-3.935a.443.345 83.668 0 1-.347.417.443.345 83.668 0 1-.346-.466.443.345 83.668 0 1 .346-.417.443.345 83.668 0 1 .347.466z"/><path fill="url(#x)" d="M89.777 121.723a1.045.813 83.668 0 1-.817.982 1.045.813 83.668 0 1-.816-1.098 1.045.813 83.668 0 1 .816-.982 1.045.813 83.668 0 1 .817 1.098z"/><path fill="url(#y)" d="M73.988 99.413a1.045.813 83.668 0 1-.817.983 1.045.813 83.668 0 1-.816-1.098 1.045.813 83.668 0 1 .816-.983 1.045.813 83.668 0 1 .817 1.098z"/><path fill="url(#z)" d="M73.988 79.15a1.045.813 83.668 0 1-.817.982 1.045.813 83.668 0 1-.816-1.098 1.045.813 83.668 0 1 .816-.983 1.045.813 83.668 0 1 .817 1.098z"/><path fill="url(#A)" d="M73.988 89.281a1.045.813 83.668 0 1-.817.983 1.045.813 83.668 0 1-.816-1.098 1.045.813 83.668 0 1 .816-.983 1.045.813 83.668 0 1 .817 1.098z"/></svg> Playing Virtual Machines</span>
                             <span class="skill-level chroma-text sparkle-rgb" style="--chroma-1: #55efc4; --chroma-2: #00cec9;">85%</span>
                         </div>
                         <div class="win7">
@@ -228,7 +187,7 @@
                     </div>
                     <div class="skill-item">
                         <div class="skill-header">
-                            <span data-i18n="skillWeb" class="skill-title-text"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 452 520" width="16" height="16" style="vertical-align: middle; margin-right: 4px;"><path fill="#e34f26" d="M41 460L0 0h451l-41 460-185 52" /><path fill="#ef652a" d="M226 472l149-41 35-394H226" /><path fill="#ecedee" d="M226 208h-75l-5-58h80V94H84l15 171h127zm0 147l-64-17-4-45h-56l7 89 117 32z"/><path fill="#fff" d="M226 265h69l-7 73-62 17v59l115-32 16-174H226zm0-171v56h136l5-56z"/></svg> Web Development</span>
+                            <span class="skill-title-text"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 452 520" width="16" height="16" style="vertical-align: middle; margin-right: 4px;"><path fill="#e34f26" d="M41 460L0 0h451l-41 460-185 52" /><path fill="#ef652a" d="M226 472l149-41 35-394H226" /><path fill="#ecedee" d="M226 208h-75l-5-58h80V94H84l15 171h127zm0 147l-64-17-4-45h-56l7 89 117 32z"/><path fill="#fff" d="M226 265h69l-7 73-62 17v59l115-32 16-174H226zm0-171v56h136l5-56z"/></svg> Web Development</span>
                             <span class="skill-level chroma-text sparkle-rgb" style="--chroma-1: #e17055; --chroma-2: #d63031;">80%</span>
                         </div>
                         <div class="win7">
@@ -239,7 +198,7 @@
                     </div>
                     <div class="skill-item">
                         <div class="skill-header">
-                            <span data-i18n="skillUIDesign" class="skill-title-text"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 512 512" style="vertical-align: middle; margin-right: 4px;"><path fill="#264de4" d="M71.357 460.819 30.272 0h451.456l-41.129 460.746L255.724 512z"/><path fill="#2965f1" d="m405.388 431.408 35.148-393.73H256v435.146z"/><path fill="#ebebeb" d="m124.46 208.59 5.065 56.517H256V208.59zm-5.041-57.875H256V94.197H114.281zM256 355.372l-.248.066-62.944-16.996-4.023-45.076h-56.736l7.919 88.741 115.772 32.14.26-.073z"/><path fill="#fff" d="M255.805 208.59v56.517H325.4l-6.56 73.299-63.035 17.013v58.8l115.864-32.112.85-9.549 13.28-148.792 1.38-15.176 10.203-114.393H255.805v56.518h79.639L330.3 208.59z"/></svg> UI Design</span>
+                            <span class="skill-title-text"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 512 512" style="vertical-align: middle; margin-right: 4px;"><path fill="#264de4" d="M71.357 460.819 30.272 0h451.456l-41.129 460.746L255.724 512z"/><path fill="#2965f1" d="m405.388 431.408 35.148-393.73H256v435.146z"/><path fill="#ebebeb" d="m124.46 208.59 5.065 56.517H256V208.59zm-5.041-57.875H256V94.197H114.281zM256 355.372l-.248.066-62.944-16.996-4.023-45.076h-56.736l7.919 88.741 115.772 32.14.26-.073z"/><path fill="#fff" d="M255.805 208.59v56.517H325.4l-6.56 73.299-63.035 17.013v58.8l115.864-32.112.85-9.549 13.28-148.792 1.38-15.176 10.203-114.393H255.805v56.518h79.639L330.3 208.59z"/></svg> UI Design</span>
                             <span class="skill-level chroma-text sparkle-rgb" style="--chroma-1: #ff6b6b; --chroma-2: #2ecc71; --chroma-3: #0984e3;">95%</span>
                         </div>
                         <div class="win7">
@@ -256,11 +215,11 @@
             <div class="win7">
             <section class="card wide-card gallery-card-enhanced window" id="gallery-card">
                 <div class="window-body has-space">
-                    <h2 class="section-title gallery-title" data-i18n="phoneCard"><img src="icons/Android_16_Developer_Preview_Logo.svg" alt="Android 16 Developer Preview" width="18" height="18" style="vertical-align: middle; margin-right: 6px; flex-shrink: 0;" /> My phones</h2>
+                    <h2 class="section-title gallery-title"><img src="icons/Android_16_Developer_Preview_Logo.svg" alt="Android 16 Developer Preview" width="18" height="18" style="vertical-align: middle; margin-right: 6px; flex-shrink: 0;" />UN1CA Custom rom (One UI 8) for Samsung Galaxy A52s</h2>
                 <div class="gallery-header">
                 </div>
                 <div class="gallery-description">
-                    <p>This Samsung model is using a modified version of the One UI 8 based on Android 16. It is for the <b>Samsung Galaxy A52s</b> . In this Samsung model, this phone's latest software is One UI 6.1 , you cannot update to One UI 8 automaticly , you need to flash a custom rom called <b>UN1CA</b> to Upgrade One UI 8 on this device. Go to <a href='https://github.com/salvogiangri/UN1CA' target='_blank' rel='noopener noreferrer'>This Github Repository</a> to see how this project was made. This custom rom is not only for this model , there are more models like the <b>Samsung Galaxy A73, and more.</b> This custom rom has also included the <b>Galaxy S Series Features </b> like : <b> Galaxy ai , Samsung dex ... and more. </b></p>
+                    <p> This Samsung model is using a modified version of the One UI 8 based on Android 16. I am currently using a <b>Samsung Galaxy A52s</b> for this Custom ROM. on software , <b>This phone's offical latest software update is One UI 6.1</b>, you <b>cannot</b> upgrade to One UI 8 by checking the software updates on the settings app , you need to flash a Custom ROM called <b>UN1CA</b> to Upgrade One UI 8 on this device. Go to <a href='https://github.com/salvogiangri/UN1CA' target='_blank' rel='noopener noreferrer'>this Github Repository</a> to download this Custom ROM. This project was made by <a href='https://github.com/salvogiangri/' target='_blank' rel='noopener noreferrer'>Salvogiangri</a>. This custom rom is available for more models , like the <b>Samsung Galaxy A73, and more.</b> This custom rom has also included the <b>Galaxy S Series Features </b> like the <b> Galaxy ai , Samsung dex ... and more. </b></p>
                 </div>
                 <div class="image-gallery-enhanced">
                     <div class="gallery-item-enhanced" data-index="0" data-caption="Home Screen">
@@ -292,10 +251,10 @@
         <div class="win7">
         <section class="card bonus-un1ca-card window" id="bonus-un1ca-card">
             <div class="window-body has-space">
-                <h2 class="section-title bonus-un1ca-title"><img src="icons/Android_17_Developer_Preview_Logo.svg" alt="Android 17 Developer Preview" width="18" height="18" style="vertical-align: middle; margin-right: 6px; flex-shrink: 0;" /> Bonus: Very Hard to Find One UI 9 for Samsung A52s</h2>
-                <p style="margin-bottom: 10px;">A very hard to find <b>One UI 9</b> custom ROM for the <b>Samsung Galaxy A52s</b>. Found via TikTok <a href='https://www.tiktok.com/@dude802_tech/video/7696541238358478112' target='_blank' rel='noopener noreferrer'>@dude802_tech</a>. Download link: <a href='https://pub-6767d80b221d428f97378974ab2f32f0.r2.dev/index.html' target='_blank' rel='noopener noreferrer'>Click here</a>.</p>
+                <h2 class="section-title bonus-un1ca-title"><img src="icons/Android_17_Developer_Preview_Logo.svg" alt="Android 17 Developer Preview" width="18" height="18" style="vertical-align: middle; margin-right: 6px; flex-shrink: 0;" /> K4_UN1CA Custom ROM (One UI 9) for Samsung Galaxy A52s</h2>
                 <div class="gallery-description" style="margin-bottom: 12px;">
-                    <p>This bonus card links additional resources for the UN1CA custom ROM project, including a hard-to-find One UI 9 build for the Galaxy A52s.</p>
+                    <p>This Samsung model is using a modified version of the One UI 9 based on Android 17. It is <b>ONLY</b> for the <b>Samsung Galaxy A52s</b> . <b>This phone's offical latest software update is One UI 6.1</b> , you <b>cannot</b> upgrade to One UI 9 by checking the software updates on the settings app, you need to flash a custom rom called <b>K4_UN1CA</b> to upgrade One UI 9 on this device. This Custom ROM has also have <b>One UI 9 Features , S series features and Galaxy AI features</b> ... and more. I found it via <b>TikTok</b> , and the TikTok username is called <a href='https://www.tiktok.com/@dude802_tech/video/7696541238358478112' target='_blank' rel='noopener noreferrer'>@dude802_tech</a>. The Download link is officially out from the developer from github. Also , this Custom ROM is a Unfoffical fork from the UN1CA Project made by <a href='https://github.com/kusti420' target='_blank' rel='noopener noreferrer'>kusti420</a>. <a href='https://pub-6767d80b221d428f97378974ab2f32f0.r2.dev/index.html' target='_blank' rel='noopener noreferrer'>Checkout the Custom ROM by clicking here</a>.</p>
+                    <b>Bonus:</b> The developer of this Custom ROM has also made a Power Utility for this Custom ROM , it is called <a href="https://github.com/kusti420/abyss" target="_blank" rel="noopener noreferrer">Abyss</a> , it is used for ultra-low-power, keys-only mode from the developer's another Custom ROM called <a href="https://pub-6767d80b221d428f97378974ab2f32f0.r2.dev/index.html" target="_blank" rel="noopener noreferrer">IchthysOS</a>.
                 </div>
                 <div class="image-gallery-enhanced">
                     <div class="gallery-item-enhanced" data-index="8" data-caption="Bonus - Very Hard to Find One UI 9" style="transition: all 0.2s ease; cursor: pointer; position: relative;">
@@ -325,7 +284,7 @@
         <div class="win7">
         <section class="card music-card window" id="music-card">
             <div class="window-body has-space">
-            <h2 class="section-title music-title"><img class="music-icon music-icon-aero" src="icons/wmplayer_IDR_MAINFRAME-32.webp" alt="" width="18" height="18"><img class="music-icon music-icon-m3" src="icons/library_music_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg" alt="" width="18" height="18"><span data-i18n="musicTitle">Music Player</span></h2>
+            <h2 class="section-title music-title"><img class="music-icon music-icon-aero" src="icons/wmplayer_IDR_MAINFRAME-32.webp" alt="" width="18" height="18"><img class="music-icon music-icon-m3" src="icons/library_music_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg" alt="" width="18" height="18"><span>Music Player</span></h2>
             <div class="music-player">
                 <div class="music-info">
                     <div class="song-title">Music made with LMMS by:</div>
@@ -372,7 +331,7 @@
                         <img class="mp-vol-icon mp-vol-m3 mp-vol-off" src="icons/no_sound_40dp_000000_FILL0_wght400_GRAD0_opsz40.svg" alt="" width="18" height="18" aria-hidden="true">
                         <input type="range" id="volume-slider" min="0" max="1" step="0.1" value="0.5" aria-label="Volume">
                     </div>
-                    <button id="download-btn" data-i18n="download"><span class="dl-ico-wrap"><img class="dl-ico dl-ico-netshell" src="icons/netshell_2301.ico" alt="" width="18" height="18" decoding="async"><img class="dl-ico dl-ico-m3" src="icons/download_40dp_000000_FILL0_wght400_GRAD0_opsz40.svg" alt="" width="18" height="18" decoding="async"></span>Download</button>
+                    <button id="download-btn"><span class="dl-ico-wrap"><img class="dl-ico dl-ico-netshell" src="icons/netshell_2301.ico" alt="" width="18" height="18" decoding="async"><img class="dl-ico dl-ico-m3" src="icons/download_40dp_000000_FILL0_wght400_GRAD0_opsz40.svg" alt="" width="18" height="18" decoding="async"></span>Download</button>
                     </div>
                 </div>
                 </div>
@@ -386,12 +345,12 @@
             <h2 class="section-title"><img class="explorer-icon" src="icons/images.png" alt="" width="32" height="32" style="vertical-align: middle; margin-right: 6px;"> UWP Windows Explorer</h2>
                 <p class="about-bio">The UWP (Universal Windows Platform) version of Windows Explorer is a modern, touch-friendly file manager introduced with Windows 10. It features a clean interface with a hamburger menu, quick access to frequently used folders, and seamless integration with OneDrive and cloud services. Unlike the classic Win32 Explorer, the UWP version was designed for tablets and touch devices, offering larger touch targets and a simplified navigation experience.
                 <p class="about-bio"><b>Step 1.</b> Right-click on your desktop, select <b>New</b>, and then choose <b>Shortcut</b> from the context menu.</p>
-                <p class="about-bio"><b>Step 2.</b> paste this on Windows 10 Version 1709 or later :explorer.exe shell AppsFolder\c5e2524a-ea46-4f67-841f-6a9465d9d515_cw5n1h2txyewy!App</p>
-                <p class="about-bio"><b>Step 3.</b> Click </b>Finish</b> to create the shortcut.</p>
+                <p class="about-bio"><b>Step 2.</b> paste this on Windows 10 Version 1709 or later: explorer.exe shell AppsFolder\c5e2524a-ea46-4f67-841f-6a9465d9d515_cw5n1h2txyewy!App</p>
+                <p class="about-bio"><b>Step 3.</b> Click <b>Finish</b> to create the shortcut.</p>
                 <p class="about-bio"><b>Step 4.</b> Right-click the newly created shortcut and select <b>Properties</b>.</p>
                 <p class="about-bio"><b>Step 5.</b> In the <b>Target</b> field, check if the path is correct.</p>
                 <p class="about-bio"><b>Step 6.</b> Click <b>Apply</b> and then <b>OK</b> to save the changes.</p>
-                <p class="about-bio">Now, when you double-click the shortcut, it will open the UWP Windows Explorer 
+                <p class="about-bio">Now, when you double-click the shortcut, it will open the UWP Windows Explorer
                 <div class="uwp-shots">
                     <div class="gallery-item-enhanced uwp-shot" data-index="15" data-caption="UWP File Explorer - Light Mode">
                         <img src="Images/Screenshot%202026-10-09%20215444.webp" alt="UWP Windows File Explorer showing This PC with all drives in light mode" width="2556" height="1332" loading="lazy" decoding="async">
@@ -409,7 +368,8 @@
         <section class="card window" id="nxtlockdownpolicy-card">
             <div class="window-body has-space">
             <h2 class="section-title"><img class="nxt-icon nxt-icon-aero" src="icons/SecEdit_7000.ico" alt="NXTLockdownPolicy" width="30" height="30" style="vertical-align: middle; margin-right: 6px;"><img class="nxt-icon nxt-icon-m3" src="icons/admin_panel_settings_40dp_000000_FILL0_wght400_GRAD0_opsz40.svg" alt="NXTLockdownPolicy" width="30" height="30" style="vertical-align: middle; margin-right: 6px;"> NXTLockdownPolicy</h2>
-                <p class="about-bio">This happens to my computer before , Non Microsoft Apps blocked with tips "Your organization used App Control for Business to block this app and drivers can't be loaded with 0xC000026C. NXTLockdownPolicy is supposed to be an application control policy designed to enhance security by restricting the execution of applications and drivers based on specific criteria. These policies are typically used in enterprise environments to prevent una uthorized software from running and to reduce the risks associated with malware or unapproved applications and is related to Windows application control and lockdown policies. For more information about application control policy problems after updates, see the <a href='https://learn.microsoft.com/en-us/answers/questions/2355468/an-application-control-policy-problem-after-update' target='_blank' rel='noopener noreferrer'>Microsoft Learn discussion</a>.</p>
+                <p class="about-bio">This happens to my computer before, Non Microsoft Apps blocked with A UWP popup , and the message saids "Your organization used App Control for Business to block this app ". and the drivers cannot load becuase with the error : "0xC000026C" . This policy is typically used in enterprise environments to prevent unauthorized software from running and to reduce the risks associated with malware or unapproved applications and is related to Windows application control and lockdown policies. For more information about application control policy problems after updates, see the <a href='https://learn.microsoft.com/en-us/answers/questions/2355468/an-application-control-policy-problem-after-update' target='_blank' rel='noopener noreferrer'>Microsoft Learn discussion</a>.</p>
+                <p class="about-bio">To fix this problem , you can use a tool called CItool ,you need to find the "NXTLockdownPolicy" with policy id {8E8A94F0-6EB9-42C7-A189-E018C8CF3D10} then remove it. I have made a video tutorial on how to fix this problem. You can watch my video to see how i fix this problem.</p>
                 <div class="nxt-video">
                     <iframe src="https://www.youtube.com/embed/JNmD6h6c-sU" title="How to fix NXTLockdownPolicy on windows 11 dualbooting or multibooting windows insider previews" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
                 </div>
@@ -433,7 +393,7 @@
             SlideToShutdown.exe</h2>
                 <p class="about-bio">SlideToShutdown.exe is a hidden utility built into Windows 8, 8.1, and 10. When launched, it displays a lock screen with a "slide to shut down" gesture, similar to the swipe-to-power-off feature on mobile devices. It can be run directly from the System32 folder or pinned to the taskbar for quick access. This tool is especially useful for touchscreen devices and tablets, providing an elegant and intuitive way to power down your PC.</p>
             <p class="about-bio"><b>Step 1.</b> Press <b>Win + R</b> to open the Run dialog, type <b>SlideToShutdown.exe</b>, and hit Enter. The screen will dim, and a slide-down interface will appear.</p>
-            <p class="about-bio"><b>Step 2.</b> <b>Click and Hold</b> to slide the piturce <b>Down</b> with your lockscreen wallpaper , then drag it down to the bottom of the screen. Release the mouse button to shutdown your computer.</p>
+            <p class="about-bio"><b>Step 2.</b> <b>Click and Hold</b> to <b>slide down</b> with your lockscreen wallpaper, then drag it down to the bottom of the screen. Release the mouse button to shutdown your computer.</p>
             <div class="gallery-item-enhanced sts-shot" data-index="14" data-caption="SlideToShutdown.exe in action">
                 <img src="Images/Screenshot%202026-10-01%20174531_edited.webp" alt="SlideToShutdown.exe showing &quot;Slide to shut down your PC&quot; over the Windows 11 bloom wallpaper" width="2545" height="744" loading="lazy" decoding="async">
             </div>
@@ -461,9 +421,9 @@
         <section class="card wide-card window" id="msdos-icons-card">
             <div class="window-body has-space">
             <h2 class="section-title"><img class="msdos-icon" src="icons/msdos_pifmgr.png" alt="MS-DOS" width="18" height="18" style="vertical-align: middle; margin-right: 4px;"> The Hidden MS-DOS Icons  Still Here After All These Years</h2>
-                <p class="about-bio">Deep inside every modern Windows installation, some very old icons from the MS-DOS era are still hiding. These DLL files have shipped with Windows since the Windows 95 days (and even earlier), and they are still sitting in your System32 folder today  you can view them with any icon viewer, or use them in shortcuts via <b>%windir%\System32\pifmgr.dll</b> and others :</p>
+                <p class="about-bio">Deep inside every modern Windows installation, some very old icons from the MS-DOS era are still hiding. These DLL files have shipped with Windows since the Windows 95 days (and even earlier), and they are still sitting in your System32 folder today, you can view them with any icon viewer, or use them in shortcuts via <b>%windir%\System32\pifmgr.dll</b> and others:</p>
                 <ul class="about-bio" style="margin: 8px 0; padding-left: 24px;">
-                    <li><b>pifmgr.dll</b>  Windows 95 era icons, including the classic <b>MS-DOS</b> icon (the one used for this card!).
+                    <li><b>pifmgr.dll</b> Windows 95 era icons, including the classic <b>MS-DOS</b> icon (the one used for this card!).
                         <div class="msdos-shots">
                             <div class="gallery-item-enhanced msdos-shot" data-index="17" data-caption="pifmgr.dll icons - Windows 95 era">
                                 <img src="Images/pifmgr.webp" alt="Icon sheet from pifmgr.dll - Windows 95 era icons including the classic MS-DOS logo icon" width="757" height="319" loading="lazy" decoding="async">
@@ -471,7 +431,7 @@
                             </div>
                         </div>
                     </li>
-                    <li><b>moricons.dll</b>  icons even older than Windows 95, dating back to the Windows 3.x / MS-DOS days.
+                    <li><b>moricons.dll</b> icons even older than Windows 95, dating back to the Windows 3.x / MS-DOS days.
                         <div class="msdos-shots">
                             <div class="gallery-item-enhanced msdos-shot" data-index="18" data-caption="moricons.dll icons - Windows 3.x / MS-DOS era">
                                 <img src="Images/moricons.webp" alt="Icon sheet from moricons.dll - old Windows 3.x and MS-DOS era application icons" width="1231" height="205" loading="lazy" decoding="async">
@@ -479,7 +439,7 @@
                             </div>
                         </div>
                     </li>
-                    <li><b>mmcndmgr.dll</b>  old Microsoft Management Console node manager icons.
+                    <li><b>mmcndmgr.dll</b> old Microsoft Management Console node manager icons.
                         <div class="msdos-shots">
                             <div class="gallery-item-enhanced msdos-shot" data-index="19" data-caption="mmcndmgr.dll icons - Management Console">
                                 <img src="Images/mmcndmgr.webp" alt="Icon sheet from mmcndmgr.dll - old Microsoft Management Console node manager icons" width="1438" height="193" loading="lazy" decoding="async">
@@ -487,7 +447,7 @@
                             </div>
                         </div>
                     </li>
-                    <li><b>compstui.dll</b>  old common property sheet UI icons, still used by printer drivers.
+                    <li><b>compstui.dll</b> old common property sheet UI icons, still used by printer drivers.
                         <div class="msdos-shots">
                             <div class="gallery-item-enhanced msdos-shot" data-index="20" data-caption="compstui.dll icons - Printer / property sheets">
                                 <img src="Images/compstui.webp" alt="Icon sheet from compstui.dll - old common property sheet UI icons used by printer drivers" width="1168" height="211" loading="lazy" decoding="async">
@@ -497,7 +457,7 @@
                     </li>
                 </ul>
                     <p class="about-bio">Microsoft keeps shipping them for backwards compatibility, so even on Windows 11 these little pixel-art relics from the DOS age are still one right-click away. A true piece of living history!</p>
-                    <p class="about-bio"><b>Step 1.</b> Create a new folder in your <b>Desktop</b> .</p>
+                    <p class="about-bio"><b>Step 1.</b> Create a new folder in your <b>Desktop</b>.</p>
                     <p class="about-bio"><b>Step 2.</b> Right-click the folder, select <b>Properties</b>, and click the <b>Customize</b> tab. Click <b>Change Icon</b>.</p>
                     </div>
         </section>
@@ -508,23 +468,24 @@
         <section class="card wide-card window" id="msert-card">
             <div class="window-body has-space">
             <h2 class="section-title"><img class="msert-icon" src="icons/Microsoft_Defender_Icon_Logo_2025_English.svg.webp" alt="Microsoft Defender" width="18" height="18" style="vertical-align: middle; margin-right: 4px;"><img class="msert-icon" src="icons/Microsoft_Windows_Malicious_Software_Removal_Tool_2006.webp" alt="Microsoft Safety Scanner" width="18" height="18" style="vertical-align: middle; margin-right: 4px;"> Microsoft's Hidden Offline Antivirus</h2>
-                <p class="about-bio">Windows already ships two free antivirus tools that Microsoft almost never mentions. They run the same scanning engine, they cost nothing, and neither one replaces Windows Defender  they are the on-demand companion you reach for when Defender is running but you still do not trust the machine.</p>
+                <p class="about-bio">Windows already ships two free antivirus tools that Microsoft almost never mentions. They run the same scanning engine, they cost nothing, and neither one replaces Windows Defender, they are the on-demand companion you reach for when Defender is running but you still do not trust the machine.</p>
                 <ul class="about-bio" style="margin: 8px auto; padding-left: 24px;">
-                    <li><b>Microsoft Safety Scanner</b>  the standalone download, and the one that actually is <b>msert.exe</b>. It looks for all kinds of malware instead of a fixed list of families, offers quick, full and custom scans, and installs nothing at all: the executable <em>is</em> the tool, so deleting the file removes it.</li>
-                    <li><b>Windows Malicious Software Removal Tool (MSRT)</b>  the same engine on a schedule. Windows Update delivers it on the <b>second Tuesday of every month</b>, it runs quietly in the background, and it only speaks up if it finds something. It targets <b>prevalent</b> malware families specifically, which is exactly why it is no substitute for a real antivirus. Its standalone package ships as <b>Windows-KB890830-x64-V5.145.exe</b> (KB890830).</li>
+                    <li><b>Microsoft Safety Scanner</b> the standalone download, and the one that actually is <b>msert.exe</b>. It looks for all kinds of malware instead of a fixed list of families, offers quick, full and custom scans, and installs nothing at all: the executable <em>is</em> the tool, so deleting the file removes it.</li>
+                    <li><b>Windows Malicious Software Removal Tool (MSRT)</b> the same engine on a schedule. Windows Update delivers it on the <b>second Tuesday of every month</b>, it runs quietly in the background, and it only speaks up if it finds something. It targets <b>prevalent</b> malware families specifically, which is exactly why it is no substitute for a real antivirus. Its standalone package ships as <b>Windows-KB890830-x64-V5.145.exe</b> (KB890830).</li>
                 </ul>
-                <p class="about-bio"><b>Running MSRT from the command line.</b> Worth being precise here: the <b>Safety Scanner</b> is download-and-click only  Microsoft documents it as a GUI tool with no switches of its own, so the <b>msert.exe /F</b> commands you find on blogs are not Microsoft's. The <b>MSRT</b> is the one with an officially documented switch table, in KB890830. Download the standalone MSRT package, open an elevated Command Prompt  right-click <b>cmd.exe</b> and choose <b>Run as administrator</b>  change into the folder, and force an extended scan that also cleans what it finds :</p>
+                <p class="about-bio"><b>Running MSRT from the command line.</b> Worth being precise here: the <b>Safety Scanner</b> is download-and-click only Microsoft documents it as a GUI tool with no switches of its own, so the <b>msert.exe /F</b> commands you find on blogs are not Microsoft's. The <b>MSRT</b> is the one with an officially documented switch table, in KB890830. Download the standalone MSRT package, open an elevated Command Prompt, right-click <b>cmd.exe</b> and choose <b>Run as administrator</b>, then change into the folder, and force an extended scan that also cleans what it finds:</p>
 <pre class="reg-snippet">cd %USERPROFILE%\Downloads
 Windows-KB890830-x64-V5.145.exe /F:Y</pre>
-                <p class="about-bio">That is every switch Microsoft actually documents for it :</p>
+                <p class="about-bio">That is every switch Microsoft actually documents for it:</p>
                 <ul class="about-bio" style="margin: 8px auto; padding-left: 24px;">
-                    <li><code class="reg-path">/F</code>  forces an extended scan of the computer.</li>
-                    <li><code class="reg-path">/F:Y</code>  the same extended scan, and cleans any infections that are found automatically.</li>
-                    <li><code class="reg-path">/N</code>  detect-only mode: the malicious software is reported to you, but nothing is removed.</li>
-                    <li><code class="reg-path">/Q</code> (or <code class="reg-path">/quiet</code>)  quiet mode; suppresses the user interface entirely.</li>
-                    <li><code class="reg-path">/?</code>  displays a dialog box that lists the command-line switches.</li>
+                    <li><code class="reg-path">/F</code> forces an extended scan of the computer.</li>
+                    <li><code class="reg-path">/F:Y</code> the same extended scan, and cleans any infections that are found automatically.</li>
+                    <li><code class="reg-path">/N</code> detect-only mode: the malicious software is reported to you, but nothing is removed.</li>
+                    <li><code class="reg-path">/Q</code> (or <code class="reg-path">/quiet</code>) quiet mode; suppresses the user interface entirely.</li>
+                    <li><code class="reg-path">/?</code> displays a dialog box that lists the command-line switches.</li>
                 </ul>
-                <p class="about-bio">Results land in <b>%SYSTEMROOT%\debug\msert.log</b> for the Safety Scanner, and <b>%windir%\debug\mrt.log</b> for the MSRT. Official pages : <a href="https://learn.microsoft.com/en-us/defender-endpoint/safety-scanner-download" target="_blank" rel="noopener noreferrer">Safety Scanner</a> &middot; <a href="https://www.microsoft.com/en-us/download/details.aspx?id=9905" target="_blank" rel="noopener noreferrer">MSRT (64-bit)</a> &middot; <a href="https://support.microsoft.com/en-us/topic/remove-specific-prevalent-malware-with-windows-malicious-software-removal-tool-kb890830-ba51b71f-39cd-cdec-73eb-61979b0661e0" target="_blank" rel="noopener noreferrer">KB890830</a></p>
+                <p class="about-bio">The MSRT is a <b>one-shot</b> tool: it runs, it reports, and it exits. It does not install anything, and it does not stay resident. The Safety Scanner is the same way, except that you can run it again later if you want to.</p>
+                <p class="about-bio">Results land in <b>%SYSTEMROOT%\debug\msert.log</b> for the Safety Scanner, and <b>%windir%\debug\mrt.log</b> for the MSRT. Official pages: <a href="https://learn.microsoft.com/en-us/defender-endpoint/safety-scanner-download" target="_blank" rel="noopener noreferrer">Safety Scanner</a> &middot; <a href="https://www.microsoft.com/en-us/download/details.aspx?id=9905" target="_blank" rel="noopener noreferrer">MSRT (64-bit)</a> &middot; <a href="https://support.microsoft.com/en-us/topic/remove-specific-prevalent-malware-with-windows-malicious-software-removal-tool-kb890830-ba51b71f-39cd-cdec-73eb-61979b0661e0" target="_blank" rel="noopener noreferrer">KB890830</a></p>
                 <div class="msert-shots">
                     <div class="gallery-item-enhanced msert-shot" data-index="22" data-caption="Microsoft Safety Scanner - Welcome screen">
                         <img src="Images/MSASC.webp" alt="Microsoft Safety Scanner (msert.exe) welcome screen offering to scan for and remove viruses, spyware, and other potentially unwanted software" width="778" height="655" loading="lazy" decoding="async">
@@ -536,16 +497,16 @@ Windows-KB890830-x64-V5.145.exe /F:Y</pre>
                 <blockquote class="about-bio" style="margin: 16px auto; padding: 8px 16px; border-left: 4px solid var(--accent-color); background-color: var(--card-bg);">
             <section>
                     <h2 class="section-title"><img class="msert-icon" src="icons/Microsoft_Defender_Icon_Logo_2025_English.svg.webp" alt="Microsoft Defender" width="18" height="18" style="vertical-align: middle; margin-right: 4px;"> Microsoft Defender Offline</h2>
-             There is a third rescuer already sitting inside Windows, and it is the only one of the three that can actually see a rootkit. <b>Microsoft Defender Offline</b> reboots the machine into the Windows Recovery Environment and runs a quick scan from <em>outside</em> the Windows kernel, so malware that hides from a running system  rootkits, bootkits, anything that has taken over the master boot record  has nowhere left to sit. It is the escalation step for when <b>msert.exe</b> and the MSRT both come back clean and you still do not believe it.</p>
+             <p class="about-bio" style="margin: 8px; padding-left: 24px;">There is a third rescuer already sitting inside Windows, and it is the only one of the three that can actually see a rootkit. <b>Microsoft Defender Offline</b> reboots the machine into the Windows Recovery Environment and runs a quick scan from <em>outside</em> the Windows kernel, so malware that hides from a running system, rootkits, bootkits, anything that has taken over the master boot record, has nowhere left to sit. It is the escalation step for when <b>msert.exe</b> and the MSRT both come back clean and you still do not believe it.</p>
                 <p class="about-bio"><b>Step 1.</b> Save your work. This one restarts the machine.</p>
                 <p class="about-bio"><b>Step 2.</b> Open <b>Windows Security</b> &rarr; <b>Virus &amp; threat protection</b> &rarr; <b>Scan options</b> &rarr; pick <b>Microsoft Defender Offline scan</b> &rarr; <b>Scan now</b>.</p>
-                <p class="about-bio"><b>Step 3.</b> Or skip the GUI entirely and trigger the same reboot from an elevated PowerShell :</p>
+                <p class="about-bio"><b>Step 3.</b> Or skip the GUI entirely and trigger the same reboot from an elevated PowerShell:</p>
 <pre class="reg-snippet">Start-MpWDOScan</pre>
-                <p class="about-bio">It takes sometimes and then boots back into Windows by itself. Results show up under <b>Protection history</b>. Worth knowing: offline mode only ever runs a <b>quick</b> scan  there is deliberately no full or custom option.</p>
-                <p class="about-bio">And one gotcha that costs people an hour : if the <b>Windows Recovery Environment</b> happens to be disabled, the offline scan will not run and Windows reports no error at all  you just restart into normal Windows and nothing happened. Check it and turn it back on with :</p>
-<pre class="reg-snippet">reagentc /info
+                <p class="about-bio">It takes sometimes and then boots back into Windows by itself. Results show up under <b>Protection history</b>. Worth knowing: offline mode only ever runs a <b>quick</b> scan. There is deliberately no full or custom option.</p>
+                <p class="about-bio">And one gotcha that costs people an hour: if the <b>Windows Recovery Environment</b> happens to be disabled, the offline scan will not run and Windows reports no error at all, you just restart into normal Windows and nothing happened. Check it and turn it back on with:</p>
+<pre class="reg-snippet">reagentc /info 
 reagentc /enable</pre>
-                <p class="about-bio">Microsoft's own notes on it are at <a href="https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-offline" target="_blank" rel="noopener noreferrer">learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-offline</a>.</p>
+<p class="about-bio">Microsoft's own notes on it are at <a href="https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-offline" target="_blank" rel="noopener noreferrer">learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-offline</a>.</p>
                 <div class="msert-shots">
                     <div class="gallery-item-enhanced msert-shot" data-index="24" data-caption="Microsoft Defender Offline scan in progress">
                         <img src="Images/defender-offline-antivirus-run.webp" alt="Microsoft Defender Antivirus offline scan progress screen with a green progress bar during the Windows Recovery Environment reboot" width="1617" height="1062" loading="lazy" decoding="async">
@@ -563,12 +524,12 @@ reagentc /enable</pre>
         <section class="card wide-card window" id="explorerpatcher-card">
             <div class="window-body has-space">
             <h2 class="section-title"><img class="ep-icon" src="icons/explorerpatcher-icon.png" alt="ExplorerPatcher" width="18" height="18" style="vertical-align: middle; margin-right: 6px;"> ExplorerPatcher</h2>
-            <p class="about-bio" >The Project from github : <a href="https://github.com/valinet/explorerpatcher/" target="_blank" rel="noopener noreferrer">https://github.com/valinet/explorerpatcher/</a></p> 
-            <p class="about-bio">ExplorerPatcher is a free, open-source utility that brings back classic Windows 10 functionality to Windows 11. It can restore the Windows 10 taskbar, system tray, File Explorer UI, and more  all with a familiar right-click "Properties" window for tweaking everything. It is a must-have tool for anyone who prefers the old Windows look and feel.
+            <p class="about-bio">The Project from github: <a href="https://github.com/valinet/explorerpatcher/" target="_blank" rel="noopener noreferrer">https://github.com/valinet/explorerpatcher/</a></p> 
+            <p class="about-bio">ExplorerPatcher is a free, open-source utility that brings back classic Windows 10 functionality to Windows 11. It can restore the Windows 10 taskbar, system tray, File Explorer UI, and more, all with a familiar right-click "Properties" window for tweaking everything. It is a must-have tool for anyone who prefers the old Windows look and feel.
                     
                 </p>
-                <p class="about-bio">Bonus: someone discovered a hidden registry value that reverts the Notification Center itself to the classic Windows 10 UI  no third-party tools needed. Open <b>regedit</b>, go to:</p>
-                <p class="about-bio" style="text-align: justify;"><code class="reg-path">Computer\HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Control Center</code></p>
+                <p class="about-bio">Bonus: someone discovered a hidden registry value that reverts the Notification Center itself to the classic Windows 10 UI, no third-party tools needed. Open <b>regedit</b>, go to:</p>
+                <p class="about-bio"><code class="reg-path">Computer\HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Control Center</code></p>
                 <div class="ep-reg-row">
                     <div class="ep-reg-col">
                         <ul class="about-bio" style="margin: 8px auto; padding-left: 24px;">
@@ -806,6 +767,28 @@ reagentc /enable</pre>
         <div class="builds-modal-foot">
             <span class="builds-count" id="builds-count">Loading the list&hellip;</span>
             <a class="builds-raw-link" id="builds-raw-link" href="#" target="_blank" rel="noopener">View raw .md</a>
+        </div>
+    </div>
+</div>
+
+<!-- Changelog Modal -->
+<div id="changelog-modal" class="builds-modal changelog-modal" style="display: none;" aria-hidden="true">
+    <div class="builds-modal-backdrop" onclick="closeChangelog()"></div>
+    <div class="builds-modal-window" role="dialog" aria-modal="true" aria-labelledby="changelog-modal-title">
+        <div class="builds-modal-titlebar">
+            <span class="builds-modal-heading">
+                <span class="builds-modal-title" id="changelog-modal-title">Changelog</span>
+            </span>
+            <button class="builds-modal-close" onclick="closeChangelog()" aria-label="Close">&times;</button>
+        </div>
+        <div class="builds-modal-body">
+            <div class="changelog-timeline" id="changelog-content" aria-live="polite">
+                <p class="changelog-loading">Loading changelog&hellip;</p>
+            </div>
+        </div>
+        <div class="builds-modal-foot">
+            <span class="builds-count" id="changelog-status"></span>
+            <a class="builds-raw-link" id="changelog-raw-link" href="Changelog/Changelog.md" target="_blank" rel="noopener">View raw .md</a>
         </div>
     </div>
 </div>

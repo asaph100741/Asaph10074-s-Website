@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="color-scheme" content="light dark">
+    <title>Content manager — Asaph10074</title>
+    <link rel="icon" type="image/png" href="icons/favicon-32.png">
+    <script>
+        /* Pick the saved admin theme, or follow the operating system on the
+           first visit. Runs before the stylesheet is painted so there is no
+           light/dark flash. */
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem('admin-theme'); } catch (e) {}
+            var theme = saved === 'light' || saved === 'dark'
+                ? saved
+                : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+    <style>
+        /* ============================================================
+           Standalone admin design system — no shared site styles.
+           Light is the default, dark is selected with data-theme="dark"
+           on <html> (set by the script above and the toggle button).
+           ============================================================ */
+        :root {
+            color-scheme: light;
+            --bg: #f3f5f9;
+            --bg-grad: radial-gradient(1100px 480px at 50% -200px, rgba(79, 70, 229, 0.13), transparent 72%);
+            --surface: #ffffff;
+            --surface-2: #f8fafc;
+            --surface-3: #eef2f7;
+            --text: #0f172a;
+            --text-2: #475569;
+            --text-3: #64748b;
+            --border: #e2e8f0;
+            --border-strong: #cbd5e1;
+            --accent: #4f46e5;
+            --accent-hover: #4338ca;
+            --accent-soft: #eef2ff;
+            --accent-ring: rgba(79, 70, 229, 0.22);
+            --danger: #dc2626;
+            --danger-text: #b91c1c;
+            --danger-soft: #fef2f2;
+            --danger-border: #fecaca;
+            --ok: #15803d;
+            --ok-soft: #f0fdf4;
+            --ok-border: #bbf7d0;
+            --info: #1d4ed8;
+            --info-soft: #eff6ff;
+            --info-border: #bfdbfe;
+            --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 14px 36px -16px rgba(15, 23, 42, 0.22), 0 2px 8px rgba(15, 23, 42, 0.04);
+            --thumb-bg: #eef2f7;
+            --topbar-bg: rgba(255, 255, 255, 0.84);
+            --input-bg: #ffffff;
+            --code-bg: #f1f5f9;
+            --brand-gradient: linear-gradient(135deg, #6366f1, #8b5cf6 55%, #ec4899);
+        }
+        :root[data-theme="dark"] {
+            color-scheme: dark;
+            --bg: #0b1120;
+            --bg-grad: radial-gradient(1100px 480px at 50% -200px, rgba(99, 102, 241, 0.2), transparent 72%);
+            --surface: #121a2b;
+            --surface-2: #182235;
+            --surface-3: #1f2b42;
+            --text: #f1f5f9;
+            --text-2: #a8b6cc;
+            --text-3: #8393ac;
+            --border: #263349;
+            --border-strong: #35445f;
+            --accent: #6366f1;
+            --accent-hover: #4f46e5;
+            --accent-soft: rgba(99, 102, 241, 0.15);
+            --accent-ring: rgba(129, 140, 248, 0.3);
+            --danger: #f87171;
+            --danger-text: #fca5a5;
+            --danger-soft: rgba(248, 113, 113, 0.12);
+            --danger-border: rgba(248, 113, 113, 0.32);
+            --ok: #4ade80;
+            --ok-soft: rgba(74, 222, 128, 0.12);
+            --ok-border: rgba(74, 222, 128, 0.28);
+            --info: #93c5fd;
+            --info-soft: rgba(96, 165, 250, 0.12);
+            --info-border: rgba(96, 165, 250, 0.28);
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 18px 44px -18px rgba(0, 0, 0, 0.7), 0 2px 8px rgba(0, 0, 0, 0.35);
+            --thumb-bg: #0d1424;
+            --topbar-bg: rgba(11, 17, 32, 0.84);
+            --input-bg: #0d1424;
+            --code-bg: #1e293b;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+        [hidden] { display: none !important; }
+        html { min-height: 100%; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--text);
+            background-color: var(--bg);
+            background-image: var(--bg-grad);
+            background-repeat: no-repeat;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        ::selection { background: var(--accent); color: #fff; }
+        a { color: var(--accent); }
+        button, input, textarea, select { font: inherit; }
+        svg { flex: 0 0 auto; }
+
+        /* ---------- top bar ---------- */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: var(--topbar-bg);
+            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+        }
+        .topbar-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 11px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            min-width: 0;
+            color: inherit;
+            text-decoration: none;
+        }
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            flex: 0 0 auto;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            color: #fff;
+            background: var(--brand-gradient);
+            box-shadow: 0 6px 16px -6px rgba(99, 102, 241, 0.6);
+        }
+        .brand-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+        .brand-text strong { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: var(--text); }
+        .brand-text small { font-size: 11.5px; color: var(--text-3); }
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .topbar-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 10px;
+            border-radius: 9px;
+            color: var(--text-2);
+            font-size: 12.5px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        .topbar-link:hover { color: var(--text); background: var(--surface-3); }
+        .topbar-link:focus-visible,
+        .theme-toggle:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 3px var(--accent-ring);
+        }
+        .user-chip {
+            max-width: 200px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-size: 12px;
+            color: var(--text-3);
+        }
+        .user-chip:empty { display: none; }
+
+        .theme-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: 34px;
+            padding: 0 12px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-2);
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+        }
+        .theme-toggle:hover { border-color: var(--border-strong); color: var(--text); }
+        .theme-toggle svg { width: 15px; height: 15px; }
+        .theme-toggle .icon-moon { display: none; }
+        :root[data-theme="dark"] .theme-toggle .icon-sun { display: none; }
+        :root[data-theme="dark"] .theme-toggle .icon-moon { display: block; }
+
+        /* ---------- layout ---------- */
+        .admin-main {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 28px 24px 64px;
+        }
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .auth-panel { display: flex; justify-content: center; padding: 7vh 0 0; }
+        .auth-card { width: 100%; max-width: 420px; padding: 30px; }
+        .auth-card.wide { max-width: 560px; }
+        .auth-icon {
+            width: 46px;
+            height: 46px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 16px;
+            border-radius: 13px;
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+        .auth-card h1 {
+            margin: 0 0 6px;
+            font-size: 21px;
+            font-weight: 750;
+            letter-spacing: -0.02em;
+            color: var(--text);
+        }
+        .auth-card > .hint { margin: 0 0 18px; }
+        #login-form .actions .admin-btn { width: 100%; }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+            gap: 22px;
+            align-items: start;
+        }
+        .workspace > .panel { min-width: 0; padding: 22px 24px 24px; }
+        @media (min-width: 981px) {
+            #admin-panel {
+                position: sticky;
+                top: 82px;
+                max-height: calc(100vh - 104px);
+                overflow-y: auto;
+                overscroll-behavior: contain;
+                scrollbar-width: thin;
+                scrollbar-color: var(--border-strong) transparent;
+            }
+            #admin-panel::-webkit-scrollbar { width: 8px; }
+            #admin-panel::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+        }
+        @media (max-width: 980px) {
+            .workspace { grid-template-columns: minmax(0, 1fr); }
+        }
+
+        .panel-heading {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .eyebrow {
+            margin: 0 0 4px;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+        .panel-title {
+            margin: 0;
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: -0.015em;
+            color: var(--text);
+        }
+
+        /* ---------- form controls ---------- */
+        .hint { margin: 4px 0 0; font-size: 12px; line-height: 1.5; color: var(--text-3); }
+        .admin-form > .hint {
+            margin: 0 0 14px;
+            padding: 10px 12px;
+            font-size: 12.5px;
+            color: var(--text-2);
+            background: var(--accent-soft);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--accent);
+            border-radius: 10px;
+        }
+        .admin-form label {
+            display: block;
+            margin: 14px 0 6px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .admin-form input[type=text],
+        .admin-form input[type=email],
+        .admin-form input[type=password],
+        .admin-form input[type=url],
+        .admin-form input[type=number],
+        .admin-form textarea {
+            width: 100%;
+            padding: 9px 11px;
+            font-size: 13.5px;
+            color: var(--text);
+            background: var(--input-bg);
+            border: 1px solid var(--border-strong);
+            border-radius: 9px;
+            box-shadow: var(--shadow-sm);
+            transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+        }
+        .admin-form input::placeholder,
+        .admin-form textarea::placeholder { color: var(--text-3); opacity: 0.8; }
+        .admin-form input:focus,
+        .admin-form textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-ring);
+        }
+        .admin-form input:disabled,
+        .admin-form textarea:disabled { opacity: 0.55; cursor: not-allowed; background: var(--surface-2); }
+        .admin-form textarea { min-height: 112px; resize: vertical; line-height: 1.55; }
+        .admin-form input[type=file] {
+            width: 100%;
+            padding: 9px 10px;
+            font-size: 12.5px;
+            color: var(--text-3);
+            background: var(--surface-2);
+            border: 1px dashed var(--border-strong);
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        .admin-form input[type=file]::file-selector-button {
+            margin-right: 10px;
+            padding: 6px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text);
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
+            border-radius: 7px;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+        .admin-form input[type=file]::file-selector-button:hover { background: var(--surface-3); }
+        .admin-form .check {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 16px 0 0;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .admin-form .check input {
+            width: 16px;
+            height: 16px;
+            margin: 0;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+        .admin-form .row { display: flex; gap: 12px; }
+        .admin-form .row > * { flex: 1; min-width: 0; }
+        .admin-form .actions {
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* ---------- buttons ---------- */
+        .admin-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.15;
+            white-space: nowrap;
+            color: var(--text);
+            background: var(--surface-2);
+            border: 1px solid var(--border-strong);
+            border-radius: 9px;
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.05s ease;
+        }
+        .admin-btn:hover { background: var(--surface-3); }
+        .admin-btn:active { transform: translateY(1px); }
+        .admin-btn:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-ring); }
+        .admin-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+        .admin-btn.primary {
+            color: #fff;
+            background: var(--accent);
+            border-color: var(--accent);
+            box-shadow: 0 8px 18px -8px var(--accent-ring);
+        }
+        .admin-btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+        .admin-btn.danger { color: var(--danger-text); background: var(--surface); border-color: var(--border); }
+        .admin-btn.danger:hover { color: var(--danger-text); background: var(--danger-soft); border-color: var(--danger-border); }
+        .admin-btn.ghost { color: var(--text-2); background: transparent; border-color: transparent; box-shadow: none; }
+        .admin-btn.ghost:hover { color: var(--text); background: var(--surface-3); }
+        .admin-btn.small { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+
+        /* ---------- status messages ---------- */
+        .admin-status {
+            margin: 12px 0 0;
+            padding: 9px 12px;
+            font-size: 12.5px;
+            line-height: 1.45;
+            border: 1px solid transparent;
+            border-radius: 9px;
+        }
+        .admin-status.ok { color: var(--ok); background: var(--ok-soft); border-color: var(--ok-border); }
+        .admin-status.err { color: var(--danger-text); background: var(--danger-soft); border-color: var(--danger-border); }
+        .admin-status.info { color: var(--info); background: var(--info-soft); border-color: var(--info-border); }
+        .admin-list .admin-status { margin-top: 0; }
+
+        /* ---------- card lists ---------- */
+        .admin-list-note { margin: 0 0 18px; font-size: 12.5px; line-height: 1.55; color: var(--text-3); }
+        .admin-list-head {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 20px 0 10px;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            color: var(--text-3);
+        }
+        .admin-list-head::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+        .admin-list-head:first-of-type { margin-top: 0; }
+        .admin-list { display: flex; flex-direction: column; gap: 8px; }
+        .admin-card-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .admin-card-row:hover { background: var(--surface); border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
+        .admin-card-row.editing { background: var(--accent-soft); border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-ring); }
+        .admin-card-thumb {
+            width: 56px;
+            height: 42px;
+            flex: 0 0 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2px;
+            overflow: hidden;
+            text-align: center;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            line-height: 1.15;
+            text-transform: uppercase;
+            color: var(--text-3);
+            background: var(--thumb-bg);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+        }
+        .admin-card-thumb img { width: 100%; height: 100%; display: block; object-fit: cover; border-radius: 7px; }
+        .admin-card-info { flex: 1; min-width: 0; }
+        .admin-card-info h3 {
+            margin: 0 0 3px;
+            font-size: 13px;
+            font-weight: 650;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .admin-card-info .meta {
+            margin: 0;
+            font-size: 11.5px;
+            color: var(--text-3);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .admin-card-actions { display: flex; flex: 0 0 auto; gap: 6px; }
+        .admin-empty {
+            margin: 0;
+            padding: 16px 12px;
+            text-align: center;
+            font-size: 12.5px;
+            color: var(--text-3);
+            background: var(--surface-2);
+            border: 1px dashed var(--border-strong);
+            border-radius: 10px;
+        }
+
+        /* ---------- image editors ---------- */
+        .admin-images { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+        .admin-image {
+            position: relative;
+            width: 86px;
+            height: 64px;
+            overflow: hidden;
+            background: var(--thumb-bg);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+        }
+        .admin-image img { width: 100%; height: 100%; display: block; object-fit: cover; }
+        .admin-image button {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            width: 20px;
+            height: 20px;
+            display: grid;
+            place-items: center;
+            padding: 0;
+            font-size: 13px;
+            line-height: 1;
+            color: var(--text-2);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+        }
+        .admin-image button:hover { color: var(--danger-text); background: var(--danger-soft); border-color: var(--danger-border); }
+
+        #builtin-images-editor { margin-top: 12px; }
+        .admin-image-editor { display: flex; flex-direction: column; gap: 10px; }
+        .admin-image-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 10px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+        .admin-image-item-thumb {
+            width: 84px;
+            height: 64px;
+            flex: 0 0 84px;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            background: var(--thumb-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+        .admin-image-item-thumb img { width: 100%; height: 100%; display: block; object-fit: contain; }
+        .admin-image-item-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+        .admin-image-item-body input[type=text] {
+            width: 100%;
+            padding: 6px 9px;
+            font-size: 12px;
+            color: var(--text);
+            background: var(--input-bg);
+            border: 1px solid var(--border-strong);
+            border-radius: 8px;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .admin-image-item-body input[type=text]:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-ring);
+        }
+        .admin-image-item-note { margin: 0; font-size: 11px; color: var(--text-3); word-break: break-word; }
+        .admin-image-item-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+        .admin-image-item-actions .admin-btn.small { padding: 4px 8px; font-size: 11px; border-radius: 7px; }
+        .admin-image-add-box {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 12px;
+            padding: 12px;
+            background: var(--surface-2);
+            border: 1px dashed var(--border-strong);
+            border-radius: 12px;
+        }
+        .admin-image-add-box .row { display: flex; align-items: center; gap: 8px; }
+        .admin-image-add-box .row > input[type=text],
+        .admin-image-add-box .row > input[type=url] {
+            flex: 1;
+            min-width: 0;
+            padding: 7px 10px;
+            font-size: 12px;
+            color: var(--text);
+            background: var(--input-bg);
+            border: 1px solid var(--border-strong);
+            border-radius: 8px;
+        }
+        .admin-image-add-box .row > input[type=text]:focus,
+        .admin-image-add-box .row > input[type=url]:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-ring);
+        }
+        .admin-image-add-box .row > .admin-btn { flex: 0 0 auto; }
+        #builtin-images-list .admin-empty { padding: 14px 12px; }
+
+        /* ---------- setup panel ---------- */
+        .admin-banner {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px 14px;
+            font-size: 12.5px;
+            line-height: 1.5;
+            color: var(--text-2);
+            background: var(--accent-soft);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--accent);
+            border-radius: 11px;
+        }
+        .admin-banner svg { margin-top: 2px; color: var(--accent); }
+        .admin-banner b { color: var(--text); }
+        .admin-banner code,
+        ol.admin-steps code,
+        .hint code {
+            padding: 1px 5px;
+            font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+            font-size: 11.5px;
+            color: var(--text);
+            background: var(--code-bg);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            word-break: break-word;
+        }
+        ol.admin-steps {
+            margin: 16px 0 0;
+            padding-left: 20px;
+            font-size: 12.5px;
+            line-height: 1.65;
+            color: var(--text-2);
+        }
+        ol.admin-steps li { margin: 7px 0; padding-left: 4px; }
+        ol.admin-steps li::marker { color: var(--accent); font-weight: 700; }
+
+        @media (max-width: 640px) {
+            .topbar-inner { padding: 10px 14px; flex-wrap: wrap; gap: 8px 10px; }
+            .brand-mark { width: 34px; height: 34px; border-radius: 10px; }
+            .brand-text strong { font-size: 14px; }
+            .brand-text small { display: none; }
+            .topbar-actions { width: auto; gap: 6px; flex-wrap: nowrap; }
+            .user-chip { display: none; }
+            .theme-toggle { height: 32px; padding: 0 10px; }
+            .topbar-link { padding: 7px 8px; }
+            .admin-main { padding: 20px 14px 48px; }
+            .workspace > .panel { padding: 18px 16px 20px; border-radius: 14px; }
+            .auth-card { padding: 24px 20px; }
+            .auth-panel { padding-top: 4vh; }
+            .admin-form .row { flex-direction: column; gap: 0; }
+            .admin-image-item { flex-direction: column; }
+            .admin-image-item-thumb { width: 100%; height: 140px; flex-basis: auto; }
+            .admin-image-add-box .row { flex-wrap: wrap; }
+            .admin-image-add-box .row > .admin-btn { width: 100%; }
+            .admin-card-row { gap: 10px; padding: 9px 10px; }
+            .admin-card-actions { flex-direction: column; }
+        }
+        @media (max-width: 520px) {
+            .topbar-link { gap: 0; padding: 8px; font-size: 0; }
+            .topbar-link svg { width: 16px; height: 16px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="index.html" title="Back to the website">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18"/><path d="M9 10v10"/></svg>
+                </span>
+                <span class="brand-text">
+                    <strong>Content manager</strong>
+                    <small>asaph10074stechwebsite</small>
+                </span>
+            </a>
+            <div class="topbar-actions">
+                <a class="topbar-link" href="index.html" title="View site" aria-label="View site">
+                    <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+                    View site
+                </a>
+                <button id="admin-light-mode-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <span class="theme-toggle-label">Light</span>
+                </button>
+                <span class="user-chip" id="signed-in-as"></span>
+                <button id="signout-btn" class="admin-btn ghost small" type="button" hidden>Sign out</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-main">
+        <section id="setup-panel" class="auth-panel" hidden>
+            <div class="panel auth-card wide">
+                <div class="auth-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-4z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+                </div>
+                <h1>Finish the setup</h1>
+                <p class="hint">Connect Supabase to start managing your site content.</p>
+                <div class="admin-banner" id="setup-banner">
+                    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                    <span id="setup-message">The content system is not connected to Supabase yet.</span>
+                </div>
+                <ol class="admin-steps">
+                    <li>Open <code>cards-config.js</code> and paste your <b>Project URL</b> and <b>anon / publishable key</b> from Supabase → Project Settings → API.</li>
+                    <li>Run <code>supabase/setup.sql</code> in the Supabase SQL Editor.</li>
+                    <li>Supabase → Authentication → Users → <b>Add user</b> with your email and a strong password (tick <b>Auto Confirm User</b>).</li>
+                    <li>Reload this page and sign in.</li>
+                </ol>
+            </div>
+        </section>
+
+        <section id="login-panel" class="auth-panel" hidden>
+            <div class="panel auth-card">
+                <div class="auth-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                </div>
+                <h1>Sign in</h1>
+                <p class="hint">Use the admin account you created in Supabase → Authentication → Users.</p>
+                <form id="login-form" class="admin-form">
+                    <label for="email">Email</label>
+                    <input id="email" type="email" autocomplete="username" required placeholder="you@example.com">
+                    <label for="password">Password</label>
+                    <input id="password" type="password" autocomplete="current-password" required placeholder="••••••••">
+                    <div class="actions">
+                        <button class="admin-btn primary" type="submit">Sign in</button>
+                    </div>
+                    <p class="admin-status err" id="login-error" hidden></p>
+                </form>
+            </div>
+        </section>
+
+        <div id="admin-workspace" class="workspace" hidden>
+            <section id="admin-panel" class="panel" hidden>
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">Card editor</p>
+                        <h2 class="panel-title" id="form-panel-title">Add card</h2>
+                    </div>
+                </div>
+                <form id="card-form" class="admin-form">
+                    <p class="hint" id="card-form-hint" hidden></p>
+
+                    <label for="card-title">Title</label>
+                    <input id="card-title" type="text" required placeholder="My new card">
+
+                    <label for="card-body">Text</label>
+                    <textarea id="card-body" placeholder="Leave a blank line between paragraphs."></textarea>
+
+                    <div id="card-images-field">
+                        <label for="card-images">Images</label>
+                        <div id="dynamic-images-add">
+                            <input id="card-images" type="file" accept="image/*" multiple>
+                            <p class="hint">Uploaded to Supabase Storage and served from the CDN.</p>
+                        </div>
+                        <div id="card-existing-images" class="admin-images" hidden></div>
+
+                        <div id="builtin-images-editor" hidden>
+                            <div id="builtin-images-list" class="admin-image-editor"></div>
+                            <div class="admin-image-add-box">
+                                <label for="builtin-images-files" style="margin:0;">Add images from your device</label>
+                                <input id="builtin-images-files" type="file" accept="image/*" multiple>
+                                <p class="hint" style="margin:0;">Files are uploaded to Supabase Storage when you save.</p>
+                                <div class="row">
+                                    <input id="builtin-image-url" type="text" placeholder="…or paste an image URL / path (https://… or Images/file.webp)">
+                                    <button id="builtin-image-add-url" class="admin-btn small" type="button">Add URL</button>
+                                </div>
+                                <div class="row">
+                                    <input id="builtin-image-caption" type="text" placeholder="Caption for the URL image (optional)">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row" id="card-link-fields">
+                        <div>
+                            <label for="card-link">Button link (optional)</label>
+                            <input id="card-link" type="url" placeholder="https://…">
+                        </div>
+                        <div>
+                            <label for="card-link-label">Button text</label>
+                            <input id="card-link-label" type="text" placeholder="Open link">
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div>
+                            <label for="card-sort">Position</label>
+                            <input id="card-sort" type="number" value="100" step="1">
+                            <p class="hint" id="card-sort-hint">Lower numbers appear first.</p>
+                        </div>
+                    </div>
+
+                    <label class="check"><input id="card-published" type="checkbox" checked> Published</label>
+
+                    <div class="actions">
+                        <button class="admin-btn primary" id="card-submit" type="submit">Add card</button>
+                        <button class="admin-btn" id="card-cancel" type="button" hidden>Cancel</button>
+                        <button class="admin-btn danger" id="card-reset" type="button" hidden>Reset to original</button>
+                    </div>
+                    <p class="admin-status" id="form-status" hidden></p>
+                </form>
+            </section>
+
+            <section id="list-panel" class="panel" hidden>
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">Overview</p>
+                        <h2 class="panel-title">Cards on your website</h2>
+                    </div>
+                </div>
+                <p class="admin-list-note">Edit the cards that were already part of the website, or the cards you added here. Changes go live as soon as you save.</p>
+                <div class="admin-list-head">Built-in cards</div>
+                <div id="builtin-list" class="admin-list">
+                    <p class="admin-empty">Loading…</p>
+                </div>
+                <div class="admin-list-head">Cards added in the Content manager</div>
+                <div id="card-list" class="admin-list">
+                    <p class="admin-empty">Loading…</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        /* Light / dark switch for the admin page only. */
+        (function () {
+            var root = document.documentElement;
+            var btn = document.getElementById('admin-light-mode-toggle');
+            if (!btn) return;
+            var label = btn.querySelector('.theme-toggle-label');
+
+            function sync() {
+                var dark = root.getAttribute('data-theme') === 'dark';
+                btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+                var aria = dark ? 'Switch to light mode' : 'Switch to dark mode';
+                if (label) label.textContent = dark ? 'Light' : 'Dark';
+                btn.setAttribute('aria-label', aria);
+                btn.setAttribute('title', aria);
+            }
+
+            btn.addEventListener('click', function () {
+                var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                root.setAttribute('data-theme', next);
+                try { localStorage.setItem('admin-theme', next); } catch (e) {}
+                sync();
+            });
+
+            if (window.matchMedia) {
+                var media = window.matchMedia('(prefers-color-scheme: dark)');
+                var onChange = function (event) {
+                    var saved = null;
+                    try { saved = localStorage.getItem('admin-theme'); } catch (e) {}
+                    if (saved === 'light' || saved === 'dark') return;
+                    root.setAttribute('data-theme', event.matches ? 'dark' : 'light');
+                    sync();
+                };
+                if (media.addEventListener) media.addEventListener('change', onChange);
+                else if (media.addListener) media.addListener(onChange);
+            }
+
+            sync();
+        })();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" defer></script>
+    <script src="cards-config.js" defer></script>
+    <script src="Scripts/card-overrides.js?v=2" defer></script>
+    <script src="Scripts/admin.js?v=6" defer></script>
+</body>
+</html>
