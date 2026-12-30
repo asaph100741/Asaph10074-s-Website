@@ -1,0 +1,58 @@
+/* Styles for content added through the admin card editor. */
+
+.site-header .header-logo-text .site-header-image {
+  width: 60px;
+  height: 60px;
+  max-width: 120px;
+  flex: 0 0 auto;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.site-header .header-logo-text .site-header-added-image {
+  display: block;
+}
+
+.site-header .header-logo-text .site-header-icon {
+  display: block;
+  flex: 0 0 auto;
+  object-fit: cover;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+}
+
+.card-override-added-elements {
+  display: block;
+}
+
+.card-override-added-elements > * {
+  margin-top: 10px;
+}
+
+.card-override-added-elements > .nxt-video {
+  margin-top: 12px;
+}
+
+.card-override-added-elements .windows-iso-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 4px;
+}
+
+.card-override-added-elements .about-tags {
+  margin-top: 10px;
+}
+
+.card-override-heading {
+  margin: 18px 0 6px;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .site-header .header-logo-text .site-header-image,
+  .site-header .header-logo-text .site-header-icon {
+    width: 44px !important;
+    height: 44px !important;
+  }
+}

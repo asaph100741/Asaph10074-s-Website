@@ -34,12 +34,13 @@
     });
   }
 
-  /* Dynamic cards added in the admin page. */
+  /* Dynamic cards added in the admin page. "select=*" keeps older
+     databases working before the optional elements column exists. */
   var cardsRequest = request(
     url +
       "/rest/v1/" +
       encodeURIComponent(table) +
-      "?select=id,title,body,images,link_url,link_label,sort_order,created_at" +
+      "?select=*" +
       "&published=eq.true" +
       "&order=sort_order.asc,created_at.desc"
   ).catch(function (err) {
@@ -54,7 +55,7 @@
     url +
       "/rest/v1/" +
       encodeURIComponent(overridesTable) +
-      "?select=card_key,title,body,images,published,sort_order"
+      "?select=card_key,title,body,elements,images,published,sort_order"
   ).catch(function (err) {
     console.info(
       "[cards] Built-in card edits were not loaded (run supabase/setup.sql if this persists):",
@@ -137,6 +138,21 @@
     var title = document.createElement("h2");
     title.className = "section-title";
     title.textContent = card.title || "Untitled";
+    var headingSettings =
+      card.elements &&
+      typeof card.elements === "object" &&
+      !Array.isArray(card.elements) &&
+      card.elements.heading &&
+      typeof card.elements.heading === "object"
+        ? card.elements.heading
+        : null;
+    if (
+      headingSettings &&
+      window.CardOverrides &&
+      typeof window.CardOverrides.applyHeadingAppearance === "function"
+    ) {
+      window.CardOverrides.applyHeadingAppearance(title, headingSettings);
+    }
     body.appendChild(title);
 
     String(card.body || "")
@@ -150,7 +166,7 @@
         body.appendChild(p);
       });
 
-    var images = Array.isArray(card.images) ? card.images.filter(isImageUrl) : [];
+    var images = normalizeImages(card.images, card.title);
     if (images.length) body.appendChild(renderGallery(images, card.title));
 
     if (isHttpUrl(card.link_url)) {
@@ -172,14 +188,45 @@
     return wrap;
   }
 
+  /* Dynamic card images may be plain URL strings (older cards) or
+     { src, caption, alt } objects (saved by the newer card editor). */
+  function normalizeImages(raw, cardTitle) {
+    var out = [];
+    if (!Array.isArray(raw)) return out;
+    raw.forEach(function (entry, index) {
+      var src = "";
+      var caption = "";
+      var alt = "";
+      if (typeof entry === "string") {
+        src = entry;
+      } else if (entry && typeof entry === "object") {
+        src = entry.src;
+        caption = entry.caption == null ? "" : String(entry.caption);
+        alt = entry.alt == null ? "" : String(entry.alt);
+      }
+      if (!isImageUrl(src)) return;
+      var fallback = (cardTitle || "Card") + " — image " + (index + 1);
+      var finalCaption = caption.trim() ? caption.trim() : fallback;
+      out.push({
+        src: src,
+        caption: finalCaption,
+        alt: alt.trim() ? alt.trim() : caption.trim() ? caption.trim() : fallback
+      });
+    });
+    return out;
+  }
+
   function renderGallery(images, cardTitle) {
     var gallery = document.createElement("div");
     gallery.className = "image-gallery-enhanced";
-    var captions = images.map(function (_, i) {
-      return (cardTitle || "Card") + " — image " + (i + 1);
+    var srcs = images.map(function (image) {
+      return image.src;
+    });
+    var captions = images.map(function (image) {
+      return image.caption;
     });
 
-    images.forEach(function (src, index) {
+    images.forEach(function (image, index) {
       var item = document.createElement("div");
       item.className = "gallery-item-enhanced";
       item.setAttribute("data-caption", captions[index]);
@@ -188,8 +235,8 @@
       item.setAttribute("aria-label", "View " + captions[index]);
 
       var img = document.createElement("img");
-      img.src = src;
-      img.alt = captions[index];
+      img.src = image.src;
+      img.alt = image.alt;
       img.loading = "lazy";
       img.decoding = "async";
 
@@ -208,7 +255,7 @@
       }
 
       function open() {
-        openCardGallery(images, captions, index);
+        openCardGallery(srcs, captions, index);
       }
       item.addEventListener("click", open);
       item.addEventListener("keydown", function (e) {
@@ -244,7 +291,14 @@
     return typeof value === "string" && /^https?:\/\//i.test(value);
   }
 
+  /* Uploaded Supabase URLs are http(s); relative paths are also allowed so
+     an existing site image can be reused in a dynamic card. */
   function isImageUrl(value) {
-    return isHttpUrl(value);
+    if (typeof value !== "string") return false;
+    var src = value.trim();
+    if (!src) return false;
+    if (/^(https?:)?\/\//i.test(src)) return true;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(src)) return false;
+    return true;
   }
 })();

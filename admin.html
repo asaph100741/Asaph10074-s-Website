@@ -320,6 +320,7 @@
         .admin-form input[type=password],
         .admin-form input[type=url],
         .admin-form input[type=number],
+        .admin-form select,
         .admin-form textarea {
             width: 100%;
             padding: 9px 11px;
@@ -334,12 +335,14 @@
         .admin-form input::placeholder,
         .admin-form textarea::placeholder { color: var(--text-3); opacity: 0.8; }
         .admin-form input:focus,
+        .admin-form select:focus,
         .admin-form textarea:focus {
             outline: none;
             border-color: var(--accent);
             box-shadow: 0 0 0 3px var(--accent-ring);
         }
         .admin-form input:disabled,
+        .admin-form select:disabled,
         .admin-form textarea:disabled { opacity: 0.55; cursor: not-allowed; background: var(--surface-2); }
         .admin-form textarea { min-height: 112px; resize: vertical; line-height: 1.55; }
         .admin-form input[type=file] {
@@ -631,6 +634,208 @@
         .admin-image-add-box .row > .admin-btn { flex: 0 0 auto; }
         #builtin-images-list .admin-empty { padding: 14px 12px; }
 
+        /* ---------- header appearance editor ---------- */
+        #header-appearance-editor { margin-top: 12px; }
+        .admin-header-preview {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 62px;
+            margin-top: 10px;
+            padding: 10px 14px;
+            overflow: hidden;
+            background: linear-gradient(180deg, #474747 0%, #070707 100%);
+            border: 1px solid #4e4e4e;
+            border-radius: 10px;
+        }
+        .admin-header-preview-icon {
+            width: 44px;
+            height: 44px;
+            flex: 0 0 auto;
+            display: block;
+            object-fit: cover;
+        }
+        .admin-header-preview-text { display: flex; flex-direction: column; min-width: 0; }
+        .admin-header-preview-text strong {
+            font-size: 17px;
+            font-weight: 600;
+            line-height: 1.2;
+            color: #fff;
+            overflow-wrap: anywhere;
+        }
+        .admin-header-preview-text span {
+            font-size: 11.5px;
+            line-height: 1.3;
+            color: #ccc;
+            overflow-wrap: anywhere;
+        }
+        .admin-header-card {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 10px;
+            padding: 12px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+        .admin-header-subhead {
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+        .admin-header-card .row { display: flex; gap: 10px; }
+        .admin-header-card .row > div { flex: 1; min-width: 0; }
+        .admin-header-card .row input[type=text],
+        .admin-header-card .row select,
+        .admin-header-card input[type=text] {
+            width: 100%;
+            padding: 7px 10px;
+            font-size: 12.5px;
+            color: var(--text);
+            background: var(--input-bg);
+            border: 1px solid var(--border-strong);
+            border-radius: 8px;
+        }
+        .admin-header-card input[type=text]:focus,
+        .admin-header-card select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-ring);
+        }
+        .admin-header-card input:disabled,
+        .admin-header-card select:disabled { opacity: 0.55; cursor: not-allowed; }
+        .admin-form label.admin-btn {
+            display: inline-flex;
+            margin: 0;
+            font-size: 12px;
+            color: var(--text);
+        }
+        .admin-header-icon-row { display: flex; align-items: flex-start; gap: 12px; }
+        .admin-header-icon-thumb {
+            width: 64px;
+            height: 64px;
+            flex: 0 0 64px;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            text-align: center;
+            font-size: 10px;
+            line-height: 1.2;
+            color: var(--text-3);
+            background: var(--thumb-bg);
+            border: 1px dashed var(--border-strong);
+            border-radius: 10px;
+        }
+        .admin-header-icon-thumb img { width: 100%; height: 100%; display: block; object-fit: cover; }
+        .admin-header-icon-controls { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+        .admin-header-icon-controls .row { align-items: center; }
+        .admin-header-icon-controls .row > input[type=text] { flex: 1; min-width: 0; }
+        .admin-header-icon-controls .row > .admin-btn { flex: 0 0 auto; }
+        .admin-header-icon-controls label.admin-btn { cursor: pointer; }
+        .admin-header-size-row { display: flex; align-items: center; gap: 10px; }
+        .admin-header-size-row label { margin: 0; flex: 0 0 auto; }
+        .admin-header-size-row input[type=range] { flex: 1; min-width: 0; accent-color: var(--accent); }
+        .admin-header-size-row output { min-width: 42px; text-align: right; font-size: 12px; color: var(--text-2); }
+        .admin-color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 8px;
+        }
+        .admin-color-grid.is-disabled { opacity: 0.55; }
+        .admin-color-field {
+            display: flex !important;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin: 0 !important;
+            padding: 6px 8px 6px 10px;
+            font-size: 12px !important;
+            font-weight: 500 !important;
+            color: var(--text-2) !important;
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+        .admin-color-field input[type=color] {
+            width: 34px;
+            height: 26px;
+            flex: 0 0 34px;
+            padding: 0;
+            background: none;
+            border: 1px solid var(--border-strong);
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .admin-color-field input[type=color]:disabled { cursor: not-allowed; }
+
+        /* ---------- card element editor ---------- */
+        #builtin-elements-editor { margin-top: 12px; }
+        .admin-elements { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+        .admin-element-item {
+            padding: 10px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+        .admin-element-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .admin-element-type {
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+        .admin-element-fields { display: flex; flex-direction: column; gap: 6px; }
+        .admin-element-fields input[type=text],
+        .admin-element-fields input[type=url],
+        .admin-element-fields input[type=number],
+        .admin-element-fields textarea,
+        .admin-element-add-box select {
+            width: 100%;
+            padding: 7px 10px;
+            font-size: 12.5px;
+            color: var(--text);
+            background: var(--input-bg);
+            border: 1px solid var(--border-strong);
+            border-radius: 8px;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .admin-element-fields textarea { min-height: 64px; resize: vertical; line-height: 1.5; }
+        .admin-element-fields input:focus,
+        .admin-element-fields textarea:focus,
+        .admin-element-add-box select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-ring);
+        }
+        .admin-element-fields .admin-btn.small { padding: 4px 8px; font-size: 11px; border-radius: 7px; }
+        .admin-skill-row { display: flex; align-items: center; gap: 6px; }
+        .admin-skill-row input[type=text] { flex: 1; min-width: 0; }
+        .admin-skill-row input[type=number] { width: 78px; flex: 0 0 78px; }
+        .admin-element-add-box {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 12px;
+            padding: 12px;
+            background: var(--surface-2);
+            border: 1px dashed var(--border-strong);
+            border-radius: 12px;
+        }
+        .admin-element-add-box .row { display: flex; align-items: center; gap: 8px; }
+        .admin-element-add-box .row > select { flex: 1; min-width: 0; }
+        .admin-element-add-box .row > .admin-btn { flex: 0 0 auto; }
+        #builtin-elements-list .admin-empty { padding: 14px 12px; }
+
         /* ---------- setup panel ---------- */
         .admin-banner {
             display: flex;
@@ -685,8 +890,15 @@
             .admin-form .row { flex-direction: column; gap: 0; }
             .admin-image-item { flex-direction: column; }
             .admin-image-item-thumb { width: 100%; height: 140px; flex-basis: auto; }
+            .admin-header-card .row { flex-direction: column; gap: 0; }
+            .admin-header-icon-row { flex-direction: column; }
+            .admin-header-icon-thumb { width: 100%; height: 110px; flex-basis: auto; }
+            .admin-header-icon-controls { width: 100%; }
             .admin-image-add-box .row { flex-wrap: wrap; }
             .admin-image-add-box .row > .admin-btn { width: 100%; }
+            .admin-element-add-box .row { flex-wrap: wrap; }
+            .admin-element-add-box .row > .admin-btn { width: 100%; }
+            .admin-skill-row { flex-wrap: wrap; }
             .admin-card-row { gap: 10px; padding: 9px 10px; }
             .admin-card-actions { flex-direction: column; }
         }
@@ -779,21 +991,105 @@
                 <form id="card-form" class="admin-form">
                     <p class="hint" id="card-form-hint" hidden></p>
 
-                    <label for="card-title">Title</label>
+                    <label for="card-title" id="card-title-label">Title</label>
                     <input id="card-title" type="text" required placeholder="My new card">
 
-                    <label for="card-body">Text</label>
+                    <label for="card-body" id="card-body-label">Text</label>
                     <textarea id="card-body" placeholder="Leave a blank line between paragraphs."></textarea>
 
-                    <div id="card-images-field">
-                        <label for="card-images">Images</label>
-                        <div id="dynamic-images-add">
-                            <input id="card-images" type="file" accept="image/*" multiple>
-                            <p class="hint">Uploaded to Supabase Storage and served from the CDN.</p>
-                        </div>
-                        <div id="card-existing-images" class="admin-images" hidden></div>
+                    <div id="heading-appearance-editor" hidden>
+                        <label>Card heading (h2) appearance</label>
+                        <p class="hint" style="margin:0;">Customize the icon and colors of this card's heading (the h2 title at the top of the card). On the public site these override the selected theme in both light and dark mode.</p>
 
-                        <div id="builtin-images-editor" hidden>
+                        <div class="admin-header-preview" id="heading-preview" aria-hidden="true">
+                            <img id="heading-preview-icon" class="admin-header-preview-icon" alt="" hidden>
+                            <div class="admin-header-preview-text">
+                                <strong id="heading-preview-title">Card title</strong>
+                            </div>
+                        </div>
+
+                        <div class="admin-header-card">
+                            <div class="admin-header-subhead">Heading icon</div>
+                            <p class="hint" style="margin:0;">Shown before the card heading text. Add an icon by uploading an image or pasting a URL / path. Leave empty to keep the original heading icon.</p>
+                            <div class="admin-header-icon-row">
+                                <div class="admin-header-icon-thumb" id="heading-icon-thumb">
+                                    <img id="heading-icon-thumb-img" alt="" hidden>
+                                    <span id="heading-icon-thumb-empty">No icon</span>
+                                </div>
+                                <div class="admin-header-icon-controls">
+                                    <div class="row">
+                                        <label class="admin-btn small" for="heading-icon-files">Upload icon</label>
+                                        <input id="heading-icon-files" type="file" accept="image/*" hidden>
+                                        <button id="heading-icon-remove" class="admin-btn danger small" type="button" hidden>Remove icon</button>
+                                    </div>
+                                    <div class="row">
+                                        <input id="heading-icon-url" type="text" placeholder="https://. or Images/icon.webp">
+                                        <button id="heading-icon-url-apply" class="admin-btn small" type="button">Use URL</button>
+                                    </div>
+                                    <p class="hint" id="heading-icon-note" style="margin:0;" hidden></p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div>
+                                    <label for="heading-icon-alt">Icon alt text</label>
+                                    <input id="heading-icon-alt" type="text" placeholder="Heading icon" disabled>
+                                </div>
+                                <div>
+                                    <label for="heading-icon-shape">Icon shape</label>
+                                    <select id="heading-icon-shape" disabled>
+                                        <option value="rounded">Rounded</option>
+                                        <option value="circle">Circle</option>
+                                        <option value="square">Square</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="admin-header-size-row">
+                                <label for="heading-icon-size">Icon size</label>
+                                <input id="heading-icon-size" type="range" min="16" max="96" step="1" value="30" disabled>
+                                <output id="heading-icon-size-value" for="heading-icon-size">30px</output>
+                            </div>
+                        </div>
+
+                        <div class="admin-header-card">
+                            <div class="admin-header-subhead">Heading colors</div>
+                            <label class="check" for="heading-colors-enabled"><input id="heading-colors-enabled" type="checkbox"> <span>Use custom heading colors</span></label>
+                            <p class="hint" style="margin:0;">When off, the heading uses the colors of the selected site theme.</p>
+                            <div class="admin-color-grid is-disabled" id="heading-color-grid">
+                                <label class="admin-color-field" for="heading-color-bg-top"><span>Background top</span><input id="heading-color-bg-top" type="color" value="#474747" disabled></label>
+                                <label class="admin-color-field" for="heading-color-bg-bottom"><span>Background bottom</span><input id="heading-color-bg-bottom" type="color" value="#070707" disabled></label>
+                                <label class="admin-color-field" for="heading-color-title"><span>Text color</span><input id="heading-color-title" type="color" value="#ffffff" disabled></label>
+                                <label class="admin-color-field" for="heading-color-border"><span>Border color</span><input id="heading-color-border" type="color" value="#4e4e4e" disabled></label>
+                            </div>
+                            <div class="actions" style="margin-top:0;">
+                                <button id="heading-colors-reset" class="admin-btn small" type="button">Reset colors to default</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="builtin-elements-editor" hidden>
+                        <label>Card elements</label>
+                        <p class="hint" id="builtin-elements-hint">Edit, remove or add the lists, code snippets, videos, buttons, tags, skill bars and headings on this card. Paragraphs are edited in the Text field above.</p>
+                        <div id="builtin-elements-list" class="admin-elements"></div>
+                        <div class="admin-element-add-box">
+                            <div class="row">
+                                <select id="builtin-element-type" aria-label="Element type to add">
+                                    <option value="list">Bulleted list</option>
+                                    <option value="snippet">Code snippet</option>
+                                    <option value="heading">Heading</option>
+                                    <option value="video">Video embed</option>
+                                    <option value="button">Button</option>
+                                    <option value="tags">Tags</option>
+                                    <option value="skills">Skill bar</option>
+                                </select>
+                                <button id="builtin-element-add" class="admin-btn small" type="button">Add element</button>
+                            </div>
+                            <p class="hint" style="margin:0;">New elements are added at the end of the card. Paragraphs can be added in the Text field above.</p>
+                        </div>
+                    </div>
+
+                    <div id="card-images-field">
+                        <label id="card-images-label">Images</label>
+                        <div id="builtin-images-editor">
                             <div id="builtin-images-list" class="admin-image-editor"></div>
                             <div class="admin-image-add-box">
                                 <label for="builtin-images-files" style="margin:0;">Add images from your device</label>
@@ -821,7 +1117,7 @@
                         </div>
                     </div>
 
-                    <div class="row">
+                    <div class="row" id="card-sort-row">
                         <div>
                             <label for="card-sort">Position</label>
                             <input id="card-sort" type="number" value="100" step="1">
@@ -829,12 +1125,13 @@
                         </div>
                     </div>
 
-                    <label class="check"><input id="card-published" type="checkbox" checked> Published</label>
+                    <label class="check" id="card-published-field"><input id="card-published" type="checkbox" checked> <span id="card-published-label">Published</span></label>
 
                     <div class="actions">
                         <button class="admin-btn primary" id="card-submit" type="submit">Add card</button>
                         <button class="admin-btn" id="card-cancel" type="button" hidden>Cancel</button>
                         <button class="admin-btn danger" id="card-reset" type="button" hidden>Reset to original</button>
+                        <button class="admin-btn danger" id="card-remove" type="button" hidden>Remove card</button>
                     </div>
                     <p class="admin-status" id="form-status" hidden></p>
                 </form>
@@ -902,7 +1199,7 @@
     </script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" defer></script>
     <script src="cards-config.js" defer></script>
-    <script src="Scripts/card-overrides.js?v=2" defer></script>
-    <script src="Scripts/admin.js?v=6" defer></script>
+    <script src="Scripts/card-overrides.js?v=143980ce" defer></script>
+    <script src="Scripts/admin.js?v=0531147b" defer></script>
 </body>
 </html>

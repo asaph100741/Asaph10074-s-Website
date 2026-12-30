@@ -2322,7 +2322,7 @@ function initTheme() {
 }
 function updateProfilePicture() {
   const e = document.getElementById("header-avatar"), a = document.getElementById("about-avatar"), o = document.body.classList.contains("light-mode") ? "Images/My profile picture (Light).webp" : "Images/My profile picture (Dark).webp";
-  e && (e.src = o), a && (a.src = o);
+  e && !e.hasAttribute("data-image-override") && (e.src = o), a && !a.hasAttribute("data-image-override") && (a.src = o);
 }
 function initNav() {
   const e = document.getElementById("hamburger-btn"), a = document.getElementById("nav-panel");
