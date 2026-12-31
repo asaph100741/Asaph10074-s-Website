@@ -1413,7 +1413,7 @@ body[data-theme-style=expressive] .skills-icon.skills-icon-aero {
 .gallery-item-enhanced img {
   width: 100% !important;
   height: 100% !important;
-  object-fit: contain !important;
+  object-fit: cover !important;
   object-position: center !important;
   display: block !important;
 }
@@ -12051,7 +12051,7 @@ pre.reg-snippet {
   aspect-ratio: 590/1333;
 }
 #explorerpatcher-card .ep-shot img {
-  object-fit: contain;
+  object-fit: cover;
 }
 @media (min-width: 700px) {
   #explorerpatcher-card .ep-reg-row {
@@ -12341,10 +12341,10 @@ body[data-theme-style=expressive].light-mode #explorerpatcher-card .ep-shot {
 body[data-theme-style=aero] #explorerpatcher-card .ep-shot img,
 body[data-theme-style=frutiger] #explorerpatcher-card .ep-shot img,
 body[data-theme-style=skeuo] #explorerpatcher-card .ep-shot img {
-  object-fit: contain !important;
+  object-fit: cover !important;
   object-position: center !important;
   width: 100% !important;
-  height: auto !important;
+  height: 100% !important;
 }
 body[data-theme-style=aero] #explorerpatcher-card .ep-shot,
 body[data-theme-style=frutiger] #explorerpatcher-card .ep-shot,
@@ -12408,7 +12408,7 @@ body[data-theme-style=skeuo] #explorerpatcher-card .ep-shot:hover {
     0 2px 8px #0000004d !important;
 }
 body[data-theme-style=expressive] #explorerpatcher-card .ep-shot img {
-  object-fit: contain !important;
+  object-fit: cover !important;
   object-position: center !important;
 }
 body[data-theme-style=expressive] #explorerpatcher-card .ep-shot {
@@ -12461,7 +12461,7 @@ body[data-theme-style][data-theme-style] .image-gallery-enhanced > .gallery-item
 body[data-theme-style][data-theme-style] .image-gallery-enhanced > .gallery-item-enhanced > img {
   width: 100% !important;
   height: 100% !important;
-  object-fit: contain !important;
+  object-fit: cover !important;
   object-position: center !important;
   display: block !important;
 }
@@ -12484,7 +12484,7 @@ body[data-theme-style][data-theme-style] #explorerpatcher-card .ep-shots > .ep-s
 body[data-theme-style][data-theme-style] #explorerpatcher-card .ep-shots > .ep-shot > img {
   width: 100% !important;
   height: 100% !important;
-  object-fit: contain !important;
+  object-fit: cover !important;
   object-position: center !important;
   display: block !important;
 }
@@ -12509,7 +12509,7 @@ body[data-theme-style] #slidetoshutdown-card .sts-shot {
 body[data-theme-style] #slidetoshutdown-card .sts-shot > img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
   display: block;
 }
@@ -12531,7 +12531,7 @@ body[data-theme-style] #uwp-card .uwp-shot {
 body[data-theme-style] #uwp-card .uwp-shot > img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
   display: block;
 }
@@ -12555,8 +12555,8 @@ body[data-theme-style] #msdos-icons-card .msdos-shot {
 }
 body[data-theme-style] #msdos-icons-card .msdos-shot > img {
   width: 100%;
-  height: auto;
-  object-fit: contain;
+  height: 100%;
+  object-fit: cover;
   display: block;
 }
 body[data-theme-style] #msdos-icons-card .msdos-shot .gallery-overlay {
@@ -12648,7 +12648,7 @@ body[data-theme-style] #edit-card .edit-shot {
 body[data-theme-style] #edit-card .edit-shot > img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
   display: block;
 }
@@ -12668,8 +12668,8 @@ body[data-theme-style] #msert-card .msert-shot {
 }
 body[data-theme-style] #msert-card .msert-shot > img {
   width: 100%;
-  height: auto;
-  object-fit: contain;
+  height: 100%;
+  object-fit: cover;
   display: block;
 }
 @media (max-width: 560px) {
