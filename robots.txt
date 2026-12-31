@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /Asaph10074-s-Website/
+
+Sitemap: https://asaph10074stechwebsite.vercel.app/sitemap.xml
